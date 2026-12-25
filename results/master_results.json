@@ -1,0 +1,1732 @@
+{
+  "article": "Article 59 (P13)",
+  "pipeline_version": "final_reproducible_release",
+  "generated_utc": "2026-12-25T11:14:51.249371Z",
+  "study_window": "1992-12-01 to 2026-12-14",
+  "agency_cutoffs": {
+    "fda_ctgov_cutoff": "2026-12-14",
+    "ema_epar_cutoff": "2026-12-09",
+    "pmda_pdf_cutoff": "2026-02-19"
+  },
+  "cohort_flow": {
+    "cder_raw_total_1992_202403": 310,
+    "cder_non_oncology_excluded": 98,
+    "cder_oncology_raw_1992_202403": 212,
+    "dedup_excluded_dosing_mods": 19,
+    "dedup_excluded_formulation_dups": 8,
+    "dedup_excluded_combo_partner_dups": 6,
+    "cder_oncology_dedup_1992_202403": 179,
+    "cder_post_202403_added": 26,
+    "cber_oncology_aa_added": 8,
+    "final_unique_aa_indications": 213,
+    "final_unique_drugs": 137,
+    "final_cder_only": 205,
+    "final_cber_only": 8,
+    "final_non_breast": 199,
+    "final_breast_only": 14,
+    "raw_actions_uncollapsed": 246,
+    "trial_linkage_pmr_verified": 201,
+    "trial_linkage_outcome_blind_ctgov": 0,
+    "trial_linkage_unlinked": 12,
+    "trial_linkage_unlinked_pre_ctgov": 11,
+    "trial_linkage_unlinked_never_initiated": 1,
+    "n_evaluable_links": 200,
+    "n_unique_ncts_all_linked": 187,
+    "n_unique_ncts_evaluable": 186,
+    "n_completion_links": 175,
+    "n_unique_ncts_completion": 162,
+    "integrity_trials_starting_after_event": 0,
+    "integrity_withdrawn_trials_counted_underway": 0,
+    "integrity_non_actual_pcomp_observed": 0,
+    "integrity_post_cutoff_pcomp_observed": 0,
+    "integrity_enrollment_in_algo_matcher": false
+  },
+  "openfda_spl_audit": {
+    "openfda_spl_universe": 265657,
+    "raw_aa_spl_total": 125,
+    "raw_aa_spl_anda_dups": 7,
+    "raw_aa_spl_unlinked_stale": 35,
+    "unique_originator_nda_bla_spls": 78,
+    "drugsfda_bulk_apps": 29516,
+    "federal_register_aa_withdrawal_docs": 71,
+    "ctgov_total_studies": 615845,
+    "ctgov_phase3_oncology_total": 11422,
+    "ctgov_harvested_unique_ncts": 4450,
+    "ema_total_records": 2778,
+    "ema_human_records": 2376,
+    "ema_oncology_human_records": 638,
+    "ema_active_oncology_cmas": 29,
+    "pmda_parsed_rows": 2440,
+    "pmda_oncology_rows": 675,
+    "esmo_solid_scorecards": 556,
+    "esmo_heme_scorecards": 158,
+    "esmo_total_scorecards": 714
+  },
+  "lifecycle_counts": {
+    "total": 213,
+    "converted_total": 123,
+    "converted_pct": 57.7,
+    "converted_os": 41,
+    "converted_surrogate_only": 82,
+    "os_share_of_converted_pct": 33.3,
+    "surrogate_share_of_converted_pct": 66.7,
+    "withdrawn": 36,
+    "withdrawn_pct": 16.9,
+    "ongoing": 54,
+    "ongoing_pct": 25.4,
+    "ongoing_with_completed_trial": 16,
+    "ongoing_with_pre_aa_completed_trial": 4,
+    "ongoing_with_any_actual_completed_trial": 20,
+    "by_era": {
+      "Breakthrough (2012–2022)": {
+        "total": 122,
+        "converted_total": 72,
+        "converted_os": 26,
+        "converted_surrogate": 46,
+        "withdrawn": 29,
+        "ongoing": 21,
+        "biomarker_pct": 53.3,
+        "solid_pct": 60.7,
+        "single_arm_pivotal_pct": 82.8,
+        "single_arm_orr_pct": 77.0
+      },
+      "Classic (1992–2011)": {
+        "total": 49,
+        "converted_total": 42,
+        "converted_os": 12,
+        "converted_surrogate": 30,
+        "withdrawn": 6,
+        "ongoing": 1,
+        "biomarker_pct": 42.9,
+        "solid_pct": 49.0,
+        "single_arm_pivotal_pct": 61.2,
+        "single_arm_orr_pct": 51.0
+      },
+      "Post-FDORA (2023–2026)": {
+        "total": 42,
+        "converted_total": 9,
+        "converted_os": 3,
+        "converted_surrogate": 6,
+        "withdrawn": 1,
+        "ongoing": 32,
+        "biomarker_pct": 61.9,
+        "solid_pct": 61.9,
+        "single_arm_pivotal_pct": 88.1,
+        "single_arm_orr_pct": 85.7
+      }
+    },
+    "by_modality": {
+      "Antibody-Drug Conjugate": {
+        "total": 17,
+        "converted_os": 5,
+        "converted_surrogate": 4,
+        "withdrawn": 3,
+        "ongoing": 5
+      },
+      "Bispecific Antibody": {
+        "total": 16,
+        "converted_os": 3,
+        "converted_surrogate": 4,
+        "withdrawn": 0,
+        "ongoing": 9
+      },
+      "Cell/Gene Therapy": {
+        "total": 8,
+        "converted_os": 0,
+        "converted_surrogate": 3,
+        "withdrawn": 0,
+        "ongoing": 5
+      },
+      "Cytotoxic/Hormonal": {
+        "total": 24,
+        "converted_os": 8,
+        "converted_surrogate": 10,
+        "withdrawn": 4,
+        "ongoing": 2
+      },
+      "Immune Checkpoint Inhibitor": {
+        "total": 39,
+        "converted_os": 13,
+        "converted_surrogate": 16,
+        "withdrawn": 8,
+        "ongoing": 2
+      },
+      "Monoclonal Antibody/Biologic": {
+        "total": 16,
+        "converted_os": 4,
+        "converted_surrogate": 7,
+        "withdrawn": 3,
+        "ongoing": 2
+      },
+      "Targeted Small Molecule": {
+        "total": 93,
+        "converted_os": 8,
+        "converted_surrogate": 38,
+        "withdrawn": 18,
+        "ongoing": 29
+      }
+    }
+  },
+  "competing_risks_cif_python": {
+    "overall": {
+      "2yr": {
+        "os_conv": 8.43,
+        "surr_conv": 6.46,
+        "any_conv": 14.9,
+        "withdrawn": 1.49,
+        "ongoing": 83.61,
+        "estimable": true,
+        "max_fu_yr": 17.55
+      },
+      "3yr": {
+        "os_conv": 11.6,
+        "surr_conv": 14.91,
+        "any_conv": 26.51,
+        "withdrawn": 5.77,
+        "ongoing": 67.72,
+        "estimable": true,
+        "max_fu_yr": 17.55
+      },
+      "5yr": {
+        "os_conv": 18.52,
+        "surr_conv": 29.47,
+        "any_conv": 47.99,
+        "withdrawn": 10.93,
+        "ongoing": 41.09,
+        "estimable": true,
+        "max_fu_yr": 17.55
+      },
+      "10yr": {
+        "os_conv": 22.2,
+        "surr_conv": 48.81,
+        "any_conv": 71.01,
+        "withdrawn": 21.97,
+        "ongoing": 7.01,
+        "estimable": true,
+        "max_fu_yr": 17.55
+      }
+    },
+    "by_era": {
+      "Breakthrough (2012–2022)": {
+        "2yr": {
+          "os_conv": 9.02,
+          "surr_conv": 7.38,
+          "any_conv": 16.39,
+          "withdrawn": 2.46,
+          "ongoing": 81.15,
+          "estimable": true,
+          "max_fu_yr": 12.45
+        },
+        "3yr": {
+          "os_conv": 12.3,
+          "surr_conv": 15.57,
+          "any_conv": 27.87,
+          "withdrawn": 8.2,
+          "ongoing": 63.93,
+          "estimable": true,
+          "max_fu_yr": 12.45
+        },
+        "5yr": {
+          "os_conv": 19.93,
+          "surr_conv": 28.26,
+          "any_conv": 48.18,
+          "withdrawn": 14.12,
+          "ongoing": 37.7,
+          "estimable": true,
+          "max_fu_yr": 12.45
+        },
+        "10yr": {
+          "os_conv": 21.81,
+          "surr_conv": 44.93,
+          "any_conv": 66.74,
+          "withdrawn": 31.35,
+          "ongoing": 1.9,
+          "estimable": true,
+          "max_fu_yr": 12.45
+        }
+      },
+      "Classic (1992–2011)": {
+        "2yr": {
+          "os_conv": 6.12,
+          "surr_conv": 2.04,
+          "any_conv": 8.16,
+          "withdrawn": 0.0,
+          "ongoing": 91.84,
+          "estimable": true,
+          "max_fu_yr": 17.55
+        },
+        "3yr": {
+          "os_conv": 10.2,
+          "surr_conv": 10.2,
+          "any_conv": 20.41,
+          "withdrawn": 0.0,
+          "ongoing": 79.59,
+          "estimable": true,
+          "max_fu_yr": 17.55
+        },
+        "5yr": {
+          "os_conv": 16.33,
+          "surr_conv": 28.57,
+          "any_conv": 44.9,
+          "withdrawn": 4.08,
+          "ongoing": 51.02,
+          "estimable": true,
+          "max_fu_yr": 17.55
+        },
+        "10yr": {
+          "os_conv": 22.45,
+          "surr_conv": 55.1,
+          "any_conv": 77.55,
+          "withdrawn": 8.16,
+          "ongoing": 14.29,
+          "estimable": true,
+          "max_fu_yr": 17.55
+        }
+      },
+      "Post-FDORA (2023–2026)": {
+        "2yr": {
+          "os_conv": 9.61,
+          "surr_conv": 11.17,
+          "any_conv": 20.77,
+          "withdrawn": 0.0,
+          "ongoing": 79.23,
+          "estimable": true,
+          "max_fu_yr": 3.9
+        },
+        "3yr": {
+          "os_conv": 9.61,
+          "surr_conv": 22.15,
+          "any_conv": 31.76,
+          "withdrawn": 5.02,
+          "ongoing": 63.22,
+          "estimable": true,
+          "max_fu_yr": 3.9
+        },
+        "5yr": {
+          "os_conv": null,
+          "surr_conv": null,
+          "any_conv": null,
+          "withdrawn": null,
+          "ongoing": null,
+          "estimable": false,
+          "max_fu_yr": 3.9
+        },
+        "10yr": {
+          "os_conv": null,
+          "surr_conv": null,
+          "any_conv": null,
+          "withdrawn": null,
+          "ongoing": null,
+          "estimable": false,
+          "max_fu_yr": 3.9
+        }
+      }
+    },
+    "by_underway": {
+      "Underway-at-AA": {
+        "2yr": {
+          "os_conv": 10.59,
+          "surr_conv": 8.13,
+          "any_conv": 18.72,
+          "withdrawn": 1.87,
+          "ongoing": 79.41,
+          "estimable": true,
+          "max_fu_yr": 13.64
+        },
+        "3yr": {
+          "os_conv": 13.32,
+          "surr_conv": 18.29,
+          "any_conv": 31.61,
+          "withdrawn": 6.71,
+          "ongoing": 61.68,
+          "estimable": true,
+          "max_fu_yr": 13.64
+        },
+        "5yr": {
+          "os_conv": 21.03,
+          "surr_conv": 35.21,
+          "any_conv": 56.25,
+          "withdrawn": 12.82,
+          "ongoing": 30.93,
+          "estimable": true,
+          "max_fu_yr": 13.64
+        },
+        "10yr": {
+          "os_conv": 24.12,
+          "surr_conv": 51.2,
+          "any_conv": 75.33,
+          "withdrawn": 23.3,
+          "ongoing": 1.37,
+          "estimable": true,
+          "max_fu_yr": 13.64
+        }
+      },
+      "Post-AA Initiated": {
+        "2yr": {
+          "os_conv": 0.0,
+          "surr_conv": 0.0,
+          "any_conv": 0.0,
+          "withdrawn": 0.0,
+          "ongoing": 100.0,
+          "estimable": true,
+          "max_fu_yr": 17.22
+        },
+        "3yr": {
+          "os_conv": 0.0,
+          "surr_conv": 0.0,
+          "any_conv": 0.0,
+          "withdrawn": 0.0,
+          "ongoing": 100.0,
+          "estimable": true,
+          "max_fu_yr": 17.22
+        },
+        "5yr": {
+          "os_conv": 3.57,
+          "surr_conv": 3.86,
+          "any_conv": 7.43,
+          "withdrawn": 0.0,
+          "ongoing": 92.57,
+          "estimable": true,
+          "max_fu_yr": 17.22
+        },
+        "10yr": {
+          "os_conv": 12.7,
+          "surr_conv": 38.05,
+          "any_conv": 50.75,
+          "withdrawn": 23.74,
+          "ongoing": 25.51,
+          "estimable": true,
+          "max_fu_yr": 17.22
+        }
+      }
+    }
+  },
+  "dual_engine_os_adjudication": {
+    "n": 123,
+    "tp": 29,
+    "fp": 6,
+    "fn": 12,
+    "tn": 76,
+    "agreement_pct": 85.37,
+    "kappa": 0.6582,
+    "ac1": 0.7446
+  },
+  "fdora_era_analysis": {
+    "underway_by_era": {
+      "Classic (1992–2011)": {
+        "n_linked_ctgov": 38,
+        "n_underway": 27,
+        "pct_underway": 71.1,
+        "median_start_minus_aa_mo": -11.63
+      },
+      "Breakthrough (2012–2022)": {
+        "n_linked_ctgov": 120,
+        "n_underway": 103,
+        "pct_underway": 85.8,
+        "median_start_minus_aa_mo": -18.3
+      },
+      "Post-FDORA (2023–2026)": {
+        "n_linked_ctgov": 42,
+        "n_underway": 42,
+        "pct_underway": 100.0,
+        "median_start_minus_aa_mo": -27.89
+      }
+    },
+    "post_vs_pre_fdora_underway_fisher": {
+      "post_n": 42,
+      "post_denom": 42,
+      "post_pct": 100.0,
+      "pre_n": 130,
+      "pre_denom": 158,
+      "pre_pct": 82.3,
+      "risk_diff_pp": 17.7,
+      "or": null,
+      "or_infinite": true,
+      "or_haldane_anscombe": 18.563,
+      "p": 0.001752
+    },
+    "post_vs_breakthrough_underway_fisher": {
+      "post_n": 42,
+      "post_denom": 42,
+      "post_pct": 100.0,
+      "bt_n": 103,
+      "bt_denom": 120,
+      "bt_pct": 85.8,
+      "risk_diff_pp": 14.2,
+      "or": null,
+      "or_infinite": true,
+      "or_haldane_anscombe": 14.372,
+      "p": 0.006877
+    },
+    "pure_algorithmic_outcome_blind_sensitivity": {
+      "n_linked": 196,
+      "post_n": 28,
+      "post_denom": 38,
+      "post_pct": 73.7,
+      "pre_n": 88,
+      "pre_denom": 158,
+      "pre_pct": 55.7,
+      "or": 2.227,
+      "or_infinite": false,
+      "or_haldane_anscombe": 2.162,
+      "p": 0.045324
+    },
+    "strict_rand_phase3_underway_sensitivity": {
+      "n_linked_ph3": 158,
+      "post_n": 33,
+      "post_denom": 33,
+      "post_pct": 100.0,
+      "pre_n": 104,
+      "pre_denom": 125,
+      "pre_pct": 83.2,
+      "or": null,
+      "or_infinite": true,
+      "or_haldane_anscombe": 13.785,
+      "p": 0.007876
+    },
+    "equal_followup_landmarks": {
+      "24mo": {
+        "Classic (1992–2011)": {
+          "n_eligible": 49,
+          "n_conv_by_h": 4,
+          "pct_conv_by_h": 8.2,
+          "ci95_conv_low": 2.3,
+          "ci95_conv_high": 19.6,
+          "n_os_by_h": 3,
+          "pct_os_by_h": 6.1,
+          "n_wd_by_h": 0,
+          "pct_wd_by_h": 0.0,
+          "underway_pct": 71.1,
+          "underway_n": 27,
+          "underway_denom": 38
+        },
+        "Breakthrough (2012–2022)": {
+          "n_eligible": 122,
+          "n_conv_by_h": 20,
+          "pct_conv_by_h": 16.4,
+          "ci95_conv_low": 10.3,
+          "ci95_conv_high": 24.2,
+          "n_os_by_h": 11,
+          "pct_os_by_h": 9.0,
+          "n_wd_by_h": 3,
+          "pct_wd_by_h": 2.5,
+          "underway_pct": 85.8,
+          "underway_n": 103,
+          "underway_denom": 120
+        },
+        "Post-FDORA (2023–2026)": {
+          "n_eligible": 25,
+          "n_conv_by_h": 5,
+          "pct_conv_by_h": 20.0,
+          "ci95_conv_low": 6.8,
+          "ci95_conv_high": 40.7,
+          "n_os_by_h": 2,
+          "pct_os_by_h": 8.0,
+          "n_wd_by_h": 0,
+          "pct_wd_by_h": 0.0,
+          "underway_pct": 100.0,
+          "underway_n": 25,
+          "underway_denom": 25
+        }
+      },
+      "36mo": {
+        "Classic (1992–2011)": {
+          "n_eligible": 49,
+          "n_conv_by_h": 10,
+          "pct_conv_by_h": 20.4,
+          "ci95_conv_low": 10.2,
+          "ci95_conv_high": 34.3,
+          "n_os_by_h": 5,
+          "pct_os_by_h": 10.2,
+          "n_wd_by_h": 0,
+          "pct_wd_by_h": 0.0,
+          "underway_pct": 71.1,
+          "underway_n": 27,
+          "underway_denom": 38
+        },
+        "Breakthrough (2012–2022)": {
+          "n_eligible": 122,
+          "n_conv_by_h": 34,
+          "pct_conv_by_h": 27.9,
+          "ci95_conv_low": 20.1,
+          "ci95_conv_high": 36.7,
+          "n_os_by_h": 15,
+          "pct_os_by_h": 12.3,
+          "n_wd_by_h": 10,
+          "pct_wd_by_h": 8.2,
+          "underway_pct": 85.8,
+          "underway_n": 103,
+          "underway_denom": 120
+        },
+        "Post-FDORA (2023–2026)": {
+          "n_eligible": 9,
+          "n_conv_by_h": 3,
+          "pct_conv_by_h": 33.3,
+          "ci95_conv_low": 7.5,
+          "ci95_conv_high": 70.1,
+          "n_os_by_h": 1,
+          "pct_os_by_h": 11.1,
+          "n_wd_by_h": 0,
+          "pct_wd_by_h": 0.0,
+          "underway_pct": 100.0,
+          "underway_n": 9,
+          "underway_denom": 9
+        }
+      }
+    },
+    "confirmatory_completion_km_right_censored": {
+      "n": 175,
+      "events": 130,
+      "censored": 45,
+      "median_yr": 3.3,
+      "pct_completed_by_3yr": 44.8,
+      "pct_completed_by_5yr": 64.7,
+      "pct_incomplete_at_3yr": 55.2,
+      "pct_incomplete_at_5yr": 35.3,
+      "n_unique_ncts_completion": 162,
+      "n_pre_aa_completed_excluded": 25,
+      "n_future_estimated_censored": 36,
+      "n_estimated_type_censored": 41,
+      "n_blank_or_missing_type_censored": 4,
+      "observed_only_n": 130,
+      "observed_only_median_yr": 2.73,
+      "observed_only_iqr_low": 1.2,
+      "observed_only_iqr_high": 4.83,
+      "observed_only_pct_gt_3yr": 44.6,
+      "observed_only_pct_gt_5yr": 23.8
+    }
+  },
+  "withdrawal_exposure_burden": {
+    "n_withdrawn": 36,
+    "total_unverified_indication_years": 185.01,
+    "median_exposure_years": 4.1,
+    "iqr_low_years": 2.93,
+    "iqr_high_years": 6.65,
+    "max_exposure_years": 11.53,
+    "longest_withdrawn_drug": "MYLOTARG (Leukemia/MPN)",
+    "pre_fdora_wd_n": 21,
+    "pre_fdora_wd_median_yr": 3.83,
+    "post_fdora_wd_n": 15,
+    "post_fdora_wd_median_yr": 5.85,
+    "readout_to_withdrawal_n": 26,
+    "readout_to_withdrawal_median_mo": 19.3,
+    "readout_to_withdrawal_pre_fdora_n": 17,
+    "readout_to_withdrawal_pre_fdora_median_mo": 20.9,
+    "readout_to_withdrawal_post_fdora_n": 9,
+    "readout_to_withdrawal_post_fdora_median_mo": 11.6,
+    "readout_to_withdrawal_pre_vs_post_p": 0.2356,
+    "discordant_wd_still_ema_authorised_n": 22,
+    "discordant_wd_still_ema_authorised_pct": 61.1,
+    "discordant_wd_pmda_approved_n": 21,
+    "discordant_wd_pmda_approved_pct": 58.3
+  },
+  "transcontinental_divergence": {
+    "n_unique_aa_drugs": 137,
+    "ema_status_counts": {
+      "Authorised (Standard)": 77,
+      "Not Authorised in EU": 26,
+      "Authorised (CMA)": 19,
+      "Withdrawn / Lapsed in EU": 7,
+      "Refused / App Withdrawn": 7,
+      "Positive CHMP Opinion (Pending)": 1
+    },
+    "ema_authorised_n": 96,
+    "ema_authorised_pct": 70.1,
+    "ema_cma_n": 19,
+    "ema_cma_pct_of_authorised": 19.8,
+    "ema_chmp_opinion_pending_n": 1,
+    "ema_refused_or_app_wd_n": 7,
+    "ema_withdrawn_or_lapsed_n": 7,
+    "ema_not_authorised_n": 26,
+    "pmda_window_start": "2004-04-01",
+    "pmda_window_end": "2026-02-19",
+    "pmda_post_cutoff_excluded_n": 6,
+    "pmda_window_denom": 114,
+    "pmda_window_approved_n": 79,
+    "pmda_window_approved_pct": 69.3,
+    "pmda_window_unapproved_n": 35,
+    "pmda_window_unapproved_pct": 30.7
+  },
+  "esmo_mcbs_clinical_value": {
+    "total_fda_scorable_included": 554,
+    "excluded_unmatched_or_superseded_aa_scorecards": 39,
+    "by_pathway_group": {
+      "Converted (OS-Verified)": {
+        "n": 27,
+        "n_scb": 17,
+        "scb_pct": 63.0,
+        "solid_n": 21,
+        "heme_n": 6,
+        "single_arm_pct": 0.0
+      },
+      "Converted (Surrogate-Only)": {
+        "n": 50,
+        "n_scb": 15,
+        "scb_pct": 30.0,
+        "solid_n": 34,
+        "heme_n": 16,
+        "single_arm_pct": 46.0
+      },
+      "Ongoing": {
+        "n": 34,
+        "n_scb": 0,
+        "scb_pct": 0.0,
+        "solid_n": 21,
+        "heme_n": 13,
+        "single_arm_pct": 88.2
+      },
+      "Regular Approval Benchmark": {
+        "n": 440,
+        "n_scb": 175,
+        "scb_pct": 39.8,
+        "solid_n": 352,
+        "heme_n": 88,
+        "single_arm_pct": 16.6
+      },
+      "Withdrawn": {
+        "n": 3,
+        "n_scb": 0,
+        "scb_pct": 0.0,
+        "solid_n": 2,
+        "heme_n": 1,
+        "single_arm_pct": 100.0
+      }
+    },
+    "all_aa_n": 114,
+    "all_aa_scb_n": 32,
+    "all_aa_scb_pct": 28.1,
+    "regular_n": 440,
+    "regular_scb_n": 175,
+    "regular_scb_pct": 39.8
+  },
+  "multiverse_20_specs": [
+    {
+      "spec": "01. Primary Pan-Oncology Deduplicated (CDER+CBER)",
+      "n": 213,
+      "n_conv": 123,
+      "n_os_conv": 41,
+      "n_surr_conv": 82,
+      "n_withdrawn": 36,
+      "n_ongoing": 54,
+      "os_share_of_conv_pct": 33.3,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 26.51,
+      "cif5_any_conv_pct": 47.99,
+      "cif5_os_conv_pct": 18.52,
+      "cif5_withdrawn_pct": 10.93,
+      "underway_pct": 86.0
+    },
+    {
+      "spec": "02. Strict CDER-Only (Excl. 8 CBER Cell/Gene)",
+      "n": 205,
+      "n_conv": 120,
+      "n_os_conv": 41,
+      "n_surr_conv": 79,
+      "n_withdrawn": 36,
+      "n_ongoing": 49,
+      "os_share_of_conv_pct": 34.2,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 26.41,
+      "cif5_any_conv_pct": 48.37,
+      "cif5_os_conv_pct": 19.08,
+      "cif5_withdrawn_pct": 11.24,
+      "underway_pct": 85.9
+    },
+    {
+      "spec": "03. Strict Non-Breast Sensitivity (Excl. Breast-Only)",
+      "n": 199,
+      "n_conv": 112,
+      "n_os_conv": 38,
+      "n_surr_conv": 74,
+      "n_withdrawn": 34,
+      "n_ongoing": 53,
+      "os_share_of_conv_pct": 33.9,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 25.67,
+      "cif5_any_conv_pct": 46.34,
+      "cif5_os_conv_pct": 18.2,
+      "cif5_withdrawn_pct": 10.57,
+      "underway_pct": 85.6
+    },
+    {
+      "spec": "04. Solid Tumors Only",
+      "n": 124,
+      "n_conv": 73,
+      "n_os_conv": 34,
+      "n_surr_conv": 39,
+      "n_withdrawn": 19,
+      "n_ongoing": 32,
+      "os_share_of_conv_pct": 46.6,
+      "max_fu_yr": 13.64,
+      "cif3_any_conv_pct": 29.51,
+      "cif5_any_conv_pct": 50.0,
+      "cif5_os_conv_pct": 25.92,
+      "cif5_withdrawn_pct": 13.7,
+      "underway_pct": 88.0
+    },
+    {
+      "spec": "05. Hematologic Malignancies Only",
+      "n": 89,
+      "n_conv": 50,
+      "n_os_conv": 7,
+      "n_surr_conv": 43,
+      "n_withdrawn": 17,
+      "n_ongoing": 22,
+      "os_share_of_conv_pct": 14.0,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 22.48,
+      "cif5_any_conv_pct": 45.26,
+      "cif5_os_conv_pct": 8.66,
+      "cif5_withdrawn_pct": 7.28,
+      "underway_pct": 83.1
+    },
+    {
+      "spec": "06. Original-NME First-Approval AAs Only",
+      "n": 129,
+      "n_conv": 69,
+      "n_os_conv": 23,
+      "n_surr_conv": 46,
+      "n_withdrawn": 23,
+      "n_ongoing": 37,
+      "os_share_of_conv_pct": 33.3,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 30.4,
+      "cif5_any_conv_pct": 48.01,
+      "cif5_os_conv_pct": 17.09,
+      "cif5_withdrawn_pct": 11.01,
+      "underway_pct": 89.1
+    },
+    {
+      "spec": "07. Supplemental-Indication AAs Only",
+      "n": 84,
+      "n_conv": 54,
+      "n_os_conv": 18,
+      "n_surr_conv": 36,
+      "n_withdrawn": 13,
+      "n_ongoing": 17,
+      "os_share_of_conv_pct": 33.3,
+      "max_fu_yr": 10.12,
+      "cif3_any_conv_pct": 21.04,
+      "cif5_any_conv_pct": 48.04,
+      "cif5_os_conv_pct": 20.77,
+      "cif5_withdrawn_pct": 10.57,
+      "underway_pct": 81.5
+    },
+    {
+      "spec": "08. Single-Arm Pivotal Design Only",
+      "n": 168,
+      "n_conv": 90,
+      "n_os_conv": 26,
+      "n_surr_conv": 64,
+      "n_withdrawn": 29,
+      "n_ongoing": 49,
+      "os_share_of_conv_pct": 28.9,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 26.81,
+      "cif5_any_conv_pct": 43.95,
+      "cif5_os_conv_pct": 14.7,
+      "cif5_withdrawn_pct": 10.39,
+      "underway_pct": 84.2
+    },
+    {
+      "spec": "09. Randomized Pivotal Trial Basis Only",
+      "n": 45,
+      "n_conv": 33,
+      "n_os_conv": 15,
+      "n_surr_conv": 18,
+      "n_withdrawn": 7,
+      "n_ongoing": 5,
+      "os_share_of_conv_pct": 45.5,
+      "max_fu_yr": 13.64,
+      "cif3_any_conv_pct": 25.72,
+      "cif5_any_conv_pct": 60.81,
+      "cif5_os_conv_pct": 31.53,
+      "cif5_withdrawn_pct": 12.5,
+      "underway_pct": 92.9
+    },
+    {
+      "spec": "10. Biomarker-Selected Indications Only",
+      "n": 112,
+      "n_conv": 63,
+      "n_os_conv": 20,
+      "n_surr_conv": 43,
+      "n_withdrawn": 17,
+      "n_ongoing": 32,
+      "os_share_of_conv_pct": 31.7,
+      "max_fu_yr": 13.64,
+      "cif3_any_conv_pct": 25.92,
+      "cif5_any_conv_pct": 54.62,
+      "cif5_os_conv_pct": 18.09,
+      "cif5_withdrawn_pct": 12.14,
+      "underway_pct": 90.8
+    },
+    {
+      "spec": "11. Biomarker-Unselected Indications Only",
+      "n": 101,
+      "n_conv": 60,
+      "n_os_conv": 21,
+      "n_surr_conv": 39,
+      "n_withdrawn": 19,
+      "n_ongoing": 22,
+      "os_share_of_conv_pct": 35.0,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 27.14,
+      "cif5_any_conv_pct": 41.91,
+      "cif5_os_conv_pct": 19.17,
+      "cif5_withdrawn_pct": 9.77,
+      "underway_pct": 80.2
+    },
+    {
+      "spec": "12. Excl. High-Multiplicity ICIs (Pembro/Nivo/Atezo)",
+      "n": 182,
+      "n_conv": 99,
+      "n_os_conv": 29,
+      "n_surr_conv": 70,
+      "n_withdrawn": 29,
+      "n_ongoing": 54,
+      "os_share_of_conv_pct": 29.3,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 27.29,
+      "cif5_any_conv_pct": 47.08,
+      "cif5_os_conv_pct": 15.75,
+      "cif5_withdrawn_pct": 9.09,
+      "underway_pct": 86.4
+    },
+    {
+      "spec": "13. Excl. COVID-19 Disruption Years (2020–2021)",
+      "n": 171,
+      "n_conv": 104,
+      "n_os_conv": 36,
+      "n_surr_conv": 68,
+      "n_withdrawn": 24,
+      "n_ongoing": 43,
+      "os_share_of_conv_pct": 34.6,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 27.15,
+      "cif5_any_conv_pct": 51.65,
+      "cif5_os_conv_pct": 20.97,
+      "cif5_withdrawn_pct": 8.72,
+      "underway_pct": 86.8
+    },
+    {
+      "spec": "14. Classic Era (1992–2011)",
+      "n": 49,
+      "n_conv": 42,
+      "n_os_conv": 12,
+      "n_surr_conv": 30,
+      "n_withdrawn": 6,
+      "n_ongoing": 1,
+      "os_share_of_conv_pct": 28.6,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 20.41,
+      "cif5_any_conv_pct": 44.9,
+      "cif5_os_conv_pct": 16.33,
+      "cif5_withdrawn_pct": 4.08,
+      "underway_pct": 71.1
+    },
+    {
+      "spec": "15. Breakthrough Era (2012–2022)",
+      "n": 122,
+      "n_conv": 72,
+      "n_os_conv": 26,
+      "n_surr_conv": 46,
+      "n_withdrawn": 29,
+      "n_ongoing": 21,
+      "os_share_of_conv_pct": 36.1,
+      "max_fu_yr": 12.45,
+      "cif3_any_conv_pct": 27.87,
+      "cif5_any_conv_pct": 48.18,
+      "cif5_os_conv_pct": 19.93,
+      "cif5_withdrawn_pct": 14.12,
+      "underway_pct": 85.8
+    },
+    {
+      "spec": "16. Post-FDORA Era (2023–2026; max FU <5 yr)",
+      "n": 42,
+      "n_conv": 9,
+      "n_os_conv": 3,
+      "n_surr_conv": 6,
+      "n_withdrawn": 1,
+      "n_ongoing": 32,
+      "os_share_of_conv_pct": 33.3,
+      "max_fu_yr": 3.9,
+      "cif3_any_conv_pct": 31.76,
+      "cif5_any_conv_pct": null,
+      "cif5_os_conv_pct": null,
+      "cif5_withdrawn_pct": null,
+      "underway_pct": 100.0
+    },
+    {
+      "spec": "17. Underway-at-AA Stratum (PMR + Blind Verified)",
+      "n": 172,
+      "n_conv": 100,
+      "n_os_conv": 35,
+      "n_surr_conv": 65,
+      "n_withdrawn": 27,
+      "n_ongoing": 45,
+      "os_share_of_conv_pct": 35.0,
+      "max_fu_yr": 13.64,
+      "cif3_any_conv_pct": 31.61,
+      "cif5_any_conv_pct": 56.25,
+      "cif5_os_conv_pct": 21.03,
+      "cif5_withdrawn_pct": 12.82,
+      "underway_pct": 100.0
+    },
+    {
+      "spec": "18. Post-AA Initiated Stratum (PMR + Blind Verified)",
+      "n": 28,
+      "n_conv": 12,
+      "n_os_conv": 3,
+      "n_surr_conv": 9,
+      "n_withdrawn": 7,
+      "n_ongoing": 9,
+      "os_share_of_conv_pct": 25.0,
+      "max_fu_yr": 17.22,
+      "cif3_any_conv_pct": 0.0,
+      "cif5_any_conv_pct": 7.43,
+      "cif5_os_conv_pct": 3.57,
+      "cif5_withdrawn_pct": 0.0,
+      "underway_pct": 0.0
+    },
+    {
+      "spec": "19. Strict Randomized Phase III Confirmatory Only",
+      "n": 158,
+      "n_conv": 88,
+      "n_os_conv": 37,
+      "n_surr_conv": 51,
+      "n_withdrawn": 32,
+      "n_ongoing": 38,
+      "os_share_of_conv_pct": 42.0,
+      "max_fu_yr": 17.22,
+      "cif3_any_conv_pct": 26.99,
+      "cif5_any_conv_pct": 49.2,
+      "cif5_os_conv_pct": 23.08,
+      "cif5_withdrawn_pct": 13.46,
+      "underway_pct": 86.7
+    },
+    {
+      "spec": "20. Uncollapsed Raw Regulatory Actions Sensitivity",
+      "n": 246,
+      "n_conv": 143,
+      "n_os_conv": 41,
+      "n_surr_conv": 102,
+      "n_withdrawn": 39,
+      "n_ongoing": 64,
+      "os_share_of_conv_pct": 28.7,
+      "max_fu_yr": 17.55,
+      "cif3_any_conv_pct": 31.14,
+      "cif5_any_conv_pct": 50.23,
+      "cif5_os_conv_pct": 15.94,
+      "cif5_withdrawn_pct": 9.83,
+      "underway_pct": null
+    }
+  ],
+  "r_4_5_3_cross_verification": {
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "n_aa": 213,
+    "n_ctgov_linked": 200,
+    "cif_overall_3yr": {
+      "os_conv": 11.6,
+      "surr_conv": 14.91,
+      "any_conv": 26.51,
+      "withdrawn": 5.77
+    },
+    "cif_overall_5yr": {
+      "os_conv": 18.52,
+      "surr_conv": 29.47,
+      "any_conv": 47.99,
+      "withdrawn": 10.93
+    },
+    "cif_overall_10yr": {
+      "os_conv": 22.2,
+      "surr_conv": 48.81,
+      "any_conv": 71.01,
+      "withdrawn": 21.97
+    },
+    "cif_underway_5yr": {
+      "Underway-at-AA": {
+        "any_conv": 56.25,
+        "withdrawn": 12.82
+      },
+      "Post-AA Initiated": {
+        "any_conv": 7.43,
+        "withdrawn": 0
+      },
+      "gray_p_any_conv": 0.000132,
+      "gray_p_withdrawn": 0.821711
+    },
+    "fine_gray_any_conversion": {
+      "underway_at_aa": {
+        "shr": 2.948756,
+        "ci_low": 1.479995,
+        "ci_high": 5.875132,
+        "p": 0.002107,
+        "ci_low_naive": 1.788174,
+        "ci_high_naive": 4.862594,
+        "p_naive": 2.3e-05,
+        "boot_converged": 499
+      },
+      "solid_vs_heme": {
+        "shr": 1.159776,
+        "ci_low": 0.770764,
+        "ci_high": 1.745126,
+        "p": 0.477068,
+        "ci_low_naive": 0.779006,
+        "ci_high_naive": 1.726662,
+        "p_naive": 0.465372,
+        "boot_converged": 499
+      },
+      "single_arm_pivotal": {
+        "shr": 0.897685,
+        "ci_low": 0.490736,
+        "ci_high": 1.642102,
+        "p": 0.726109,
+        "ci_low_naive": 0.56766,
+        "ci_high_naive": 1.419581,
+        "p_naive": 0.644362,
+        "boot_converged": 499
+      },
+      "biomarker_selected": {
+        "shr": 1.030991,
+        "ci_low": 0.68675,
+        "ci_high": 1.547785,
+        "p": 0.882952,
+        "ci_low_naive": 0.686696,
+        "ci_high_naive": 1.547907,
+        "p_naive": 0.882975,
+        "boot_converged": 499
+      },
+      "breakthrough_era": {
+        "shr": 0.766326,
+        "ci_low": 0.442982,
+        "ci_high": 1.325685,
+        "p": 0.341208,
+        "ci_low_naive": 0.495475,
+        "ci_high_naive": 1.185237,
+        "p_naive": 0.23162,
+        "boot_converged": 499
+      },
+      "post_fdora_era": {
+        "shr": 0.815723,
+        "ci_low": 0.341204,
+        "ci_high": 1.950165,
+        "p": 0.646933,
+        "ci_low_naive": 0.360958,
+        "ci_high_naive": 1.84344,
+        "p_naive": 0.624386,
+        "boot_converged": 499
+      }
+    },
+    "fine_gray_os_conversion": {
+      "underway_at_aa": {
+        "shr": 2.385369,
+        "ci_low": 0.777176,
+        "ci_high": 7.321363,
+        "p": 0.128659,
+        "ci_low_naive": 0.774765,
+        "ci_high_naive": 7.344138,
+        "p_naive": 0.129718,
+        "boot_converged": 455
+      },
+      "solid_vs_heme": {
+        "shr": 3.62916,
+        "ci_low": 1.396513,
+        "ci_high": 9.43121,
+        "p": 0.008159,
+        "ci_low_naive": 1.553828,
+        "ci_high_naive": 8.476361,
+        "p_naive": 0.002898,
+        "boot_converged": 455
+      },
+      "single_arm_pivotal": {
+        "shr": 0.593493,
+        "ci_low": 0.247058,
+        "ci_high": 1.425711,
+        "p": 0.243288,
+        "ci_low_naive": 0.280427,
+        "ci_high_naive": 1.256059,
+        "p_naive": 0.172573,
+        "boot_converged": 455
+      },
+      "biomarker_selected": {
+        "shr": 0.710757,
+        "ci_low": 0.336931,
+        "ci_high": 1.499348,
+        "p": 0.369989,
+        "ci_low_naive": 0.363665,
+        "ci_high_naive": 1.389126,
+        "p_naive": 0.317966,
+        "boot_converged": 455
+      },
+      "breakthrough_era": {
+        "shr": 0.937856,
+        "ci_low": 0.378054,
+        "ci_high": 2.326583,
+        "p": 0.889919,
+        "ci_low_naive": 0.427654,
+        "ci_high_naive": 2.056741,
+        "p_naive": 0.872775,
+        "boot_converged": 455
+      },
+      "post_fdora_era": {
+        "shr": 0.765905,
+        "ci_low": 0.172059,
+        "ci_high": 3.409364,
+        "p": 0.726289,
+        "ci_low_naive": 0.181984,
+        "ci_high_naive": 3.223412,
+        "p_naive": 0.716062,
+        "boot_converged": 455
+      }
+    },
+    "fine_gray_withdrawal": {
+      "underway_at_aa": {
+        "shr": 0.840307,
+        "ci_low": 0.308965,
+        "ci_high": 2.285423,
+        "p": 0.733229,
+        "ci_low_naive": 0.37785,
+        "ci_high_naive": 1.868769,
+        "p_naive": 0.669626,
+        "boot_converged": 324
+      },
+      "solid_vs_heme": {
+        "shr": 0.861478,
+        "ci_low": 0.409427,
+        "ci_high": 1.812642,
+        "p": 0.69442,
+        "ci_low_naive": 0.418422,
+        "ci_high_naive": 1.773673,
+        "p_naive": 0.685708,
+        "boot_converged": 324
+      },
+      "single_arm_pivotal": {
+        "shr": 0.976658,
+        "ci_low": 0.291915,
+        "ci_high": 3.267591,
+        "p": 0.969422,
+        "ci_low_naive": 0.41387,
+        "ci_high_naive": 2.304735,
+        "p_naive": 0.957,
+        "boot_converged": 324
+      },
+      "biomarker_selected": {
+        "shr": 0.847909,
+        "ci_low": 0.445233,
+        "ci_high": 1.614771,
+        "p": 0.61568,
+        "ci_low_naive": 0.401282,
+        "ci_high_naive": 1.791629,
+        "p_naive": 0.665564,
+        "boot_converged": 324
+      },
+      "breakthrough_era": {
+        "shr": 1.975999,
+        "ci_low": 0.63674,
+        "ci_high": 6.132125,
+        "p": 0.238495,
+        "ci_low_naive": 0.812665,
+        "ci_high_naive": 4.804649,
+        "p_naive": 0.132992,
+        "boot_converged": 324
+      },
+      "post_fdora_era": {
+        "shr": 0.598548,
+        "ci_low": 0.148906,
+        "ci_high": 2.405949,
+        "p": 0.46962,
+        "ci_low_naive": 0.068665,
+        "ci_high_naive": 5.217505,
+        "p_naive": 0.642223,
+        "boot_converged": 324
+      }
+    },
+    "fine_gray_non_breast_conv": {
+      "underway_at_aa": {
+        "shr": 3.05721,
+        "ci_low": 1.422969,
+        "ci_high": 6.568333,
+        "p": 0.004183,
+        "ci_low_naive": 1.778888,
+        "ci_high_naive": 5.254143,
+        "p_naive": 5.2e-05,
+        "boot_converged": 200
+      },
+      "solid_vs_heme": {
+        "shr": 1.147073,
+        "ci_low": 0.734751,
+        "ci_high": 1.790777,
+        "p": 0.546002,
+        "ci_low_naive": 0.761599,
+        "ci_high_naive": 1.727649,
+        "p_naive": 0.511393,
+        "boot_converged": 200
+      },
+      "single_arm_pivotal": {
+        "shr": 0.875704,
+        "ci_low": 0.51811,
+        "ci_high": 1.480106,
+        "p": 0.620131,
+        "ci_low_naive": 0.5411,
+        "ci_high_naive": 1.417219,
+        "p_naive": 0.588945,
+        "boot_converged": 200
+      },
+      "biomarker_selected": {
+        "shr": 1.036402,
+        "ci_low": 0.684666,
+        "ci_high": 1.568835,
+        "p": 0.865766,
+        "ci_low_naive": 0.679699,
+        "ci_high_naive": 1.580301,
+        "p_naive": 0.868062,
+        "boot_converged": 200
+      },
+      "breakthrough_era": {
+        "shr": 0.712716,
+        "ci_low": 0.397668,
+        "ci_high": 1.277358,
+        "p": 0.255254,
+        "ci_low_naive": 0.453146,
+        "ci_high_naive": 1.120973,
+        "p_naive": 0.142714,
+        "boot_converged": 200
+      },
+      "post_fdora_era": {
+        "shr": 0.787113,
+        "ci_low": 0.346776,
+        "ci_high": 1.78659,
+        "p": 0.567052,
+        "ci_low_naive": 0.346018,
+        "ci_high_naive": 1.790507,
+        "p_naive": 0.568085,
+        "boot_converged": 200
+      }
+    },
+    "cox_clustered_any_conv": {
+      "uw": {
+        "hr": 4.670337,
+        "ci_low": 2.548563,
+        "ci_high": 8.55857,
+        "p_robust": 1e-06
+      },
+      "is_solid": {
+        "hr": 1.284999,
+        "ci_low": 0.850887,
+        "ci_high": 1.940588,
+        "p_robust": 0.233163
+      },
+      "is_sa_piv": {
+        "hr": 0.815315,
+        "ci_low": 0.506588,
+        "ci_high": 1.312188,
+        "p_robust": 0.400369
+      },
+      "is_bm": {
+        "hr": 0.998212,
+        "ci_low": 0.686535,
+        "ci_high": 1.451386,
+        "p_robust": 0.992523
+      },
+      "is_bt": {
+        "hr": 1.118853,
+        "ci_low": 0.637327,
+        "ci_high": 1.964192,
+        "p_robust": 0.695704
+      },
+      "is_post_fd": {
+        "hr": 1.231452,
+        "ci_low": 0.557075,
+        "ci_high": 2.722207,
+        "p_robust": 0.606961
+      }
+    },
+    "cox_clustered_os_conv": {
+      "uw": {
+        "hr": 4.164787,
+        "ci_low": 1.347225,
+        "ci_high": 12.874952,
+        "p_robust": 0.013227
+      },
+      "is_solid": {
+        "hr": 3.542681,
+        "ci_low": 1.509036,
+        "ci_high": 8.316956,
+        "p_robust": 0.003672
+      },
+      "is_sa_piv": {
+        "hr": 0.591456,
+        "ci_low": 0.262886,
+        "ci_high": 1.33069,
+        "p_robust": 0.204291
+      },
+      "is_bm": {
+        "hr": 0.710128,
+        "ci_low": 0.35742,
+        "ci_high": 1.410893,
+        "p_robust": 0.328436
+      },
+      "is_bt": {
+        "hr": 1.349291,
+        "ci_low": 0.522217,
+        "ci_high": 3.48626,
+        "p_robust": 0.536202
+      },
+      "is_post_fd": {
+        "hr": 1.219749,
+        "ci_low": 0.256907,
+        "ci_high": 5.791152,
+        "p_robust": 0.802626
+      }
+    },
+    "cox_clustered_withdrawal": {
+      "uw": {
+        "hr": 2.860721,
+        "ci_low": 1.147684,
+        "ci_high": 7.130647,
+        "p_robust": 0.024096
+      },
+      "is_solid": {
+        "hr": 1.348951,
+        "ci_low": 0.589366,
+        "ci_high": 3.087501,
+        "p_robust": 0.478621
+      },
+      "is_sa_piv": {
+        "hr": 0.758032,
+        "ci_low": 0.227752,
+        "ci_high": 2.52297,
+        "p_robust": 0.65159
+      },
+      "is_bm": {
+        "hr": 0.842219,
+        "ci_low": 0.401932,
+        "ci_high": 1.764809,
+        "p_robust": 0.649137
+      },
+      "is_bt": {
+        "hr": 3.405988,
+        "ci_low": 1.034371,
+        "ci_high": 11.215278,
+        "p_robust": 0.043844
+      },
+      "is_post_fd": {
+        "hr": 2.159528,
+        "ci_low": 0.167764,
+        "ci_high": 27.798378,
+        "p_robust": 0.554802
+      }
+    },
+    "cox_clustered_any_conv_pure_algo_sensitivity": {
+      "uw_al": {
+        "hr": 0.919225,
+        "ci_low": 0.612072,
+        "ci_high": 1.380516,
+        "p_robust": 0.684803
+      },
+      "is_solid": {
+        "hr": 1.336085,
+        "ci_low": 0.875271,
+        "ci_high": 2.039509,
+        "p_robust": 0.179383
+      },
+      "is_sa_piv": {
+        "hr": 0.637693,
+        "ci_low": 0.409176,
+        "ci_high": 0.993832,
+        "p_robust": 0.046886
+      },
+      "is_bm": {
+        "hr": 1.202203,
+        "ci_low": 0.817791,
+        "ci_high": 1.76731,
+        "p_robust": 0.348871
+      },
+      "is_bt": {
+        "hr": 1.304095,
+        "ci_low": 0.769669,
+        "ci_high": 2.209602,
+        "p_robust": 0.32369
+      },
+      "is_post_fd": {
+        "hr": 1.628158,
+        "ci_low": 0.724138,
+        "ci_high": 3.660763,
+        "p_robust": 0.238325
+      }
+    },
+    "km_pcomp_summary": {
+      "n": 175,
+      "events": 130,
+      "median_yr": 3.3,
+      "ci_low_yr": 2.93,
+      "ci_high_yr": 4.65
+    },
+    "dual_engine_concordance": {
+      "n": 123,
+      "agreement_pct": 85.37,
+      "kappa": 0.6582,
+      "ac1": 0.7446
+    },
+    "underway_fdora_fisher": {
+      "or": {},
+      "or_infinite": true,
+      "ci_low": 2.162,
+      "ci_high": {},
+      "p": 0.001752
+    },
+    "underway_post_vs_breakthrough_fisher": {
+      "or": {},
+      "or_infinite": true,
+      "ci_low": 1.583,
+      "ci_high": {},
+      "p": 0.006877
+    },
+    "transcontinental_lags": {
+      "ema_n": 103,
+      "ema_pre_fda_n": 8,
+      "ema_median_mo": 10.15,
+      "ema_iqr": [
+        5.24,
+        17.03
+      ],
+      "ema_hl_mo": 10.99,
+      "ema_hl_ci": [
+        9.05,
+        13.26
+      ],
+      "ema_wilcox_p": 0,
+      "pmda_n": 79,
+      "pmda_pre_fda_n": 7,
+      "pmda_median_mo": 24.18,
+      "pmda_iqr": [
+        7.59,
+        39.66
+      ],
+      "pmda_hl_mo": 24.49,
+      "pmda_hl_ci": [
+        19.52,
+        30.03
+      ],
+      "pmda_wilcox_p": 0,
+      "paired_both_n": 73,
+      "paired_pmda_minus_ema_hl_mo": 12.35,
+      "paired_pmda_minus_ema_p": 1e-06,
+      "paired_cox_fda_first_n": 102,
+      "paired_cox_excl_pre_fda_n": 12,
+      "paired_cox_pmda_vs_ema_hr": 0.566753,
+      "paired_cox_pmda_vs_ema_ci": [
+        0.444288,
+        0.722975
+      ],
+      "paired_cox_pmda_vs_ema_p": 5e-06
+    },
+    "withdrawal_era_wilcox": {
+      "pre_n": 21,
+      "post_n": 15,
+      "hl_diff_yr": -0.08,
+      "p": 0.948828
+    },
+    "esmo_mcbs_summary": {
+      "n_total": 554,
+      "aa_n": 114,
+      "aa_scb_pct": 28.07,
+      "regular_n": 440,
+      "regular_scb_pct": 39.77,
+      "fisher_aa_vs_reg_p": 0.022626,
+      "fisher_by_state": {
+        "Converted (OS-Verified)": {
+          "k": 17,
+          "n": 27,
+          "pct": 63,
+          "or": 2.569,
+          "p": 0.025183
+        },
+        "Converted (Surrogate-Only)": {
+          "k": 15,
+          "n": 50,
+          "pct": 30,
+          "or": 0.65,
+          "p": 0.220595
+        },
+        "Ongoing": {
+          "k": 0,
+          "n": 34,
+          "pct": 0,
+          "or": 0,
+          "p": 0
+        },
+        "Withdrawn": {
+          "k": 0,
+          "n": 3,
+          "pct": 0,
+          "or": 0,
+          "p": 0.281432
+        }
+      },
+      "glm_aa_vs_reg_clustered": {
+        "(Intercept)": {
+          "or": 0.904196,
+          "ci_low": 0.600623,
+          "ci_high": 1.361202,
+          "p_cluster": 0.629433
+        },
+        "is_aa_num": {
+          "or": 1.223303,
+          "ci_low": 0.654285,
+          "ci_high": 2.287182,
+          "p_cluster": 0.527844
+        },
+        "is_heme": {
+          "or": 0.915839,
+          "ci_low": 0.538826,
+          "ci_high": 1.556646,
+          "p_cluster": 0.7453
+        },
+        "is_sa": {
+          "or": 0.033245,
+          "ci_low": 0.011996,
+          "ci_high": 0.092134,
+          "p_cluster": 0
+        }
+      },
+      "glm_by_state_clustered": {
+        "(Intercept)": {
+          "or": 0.697529,
+          "ci_low": 0.476244,
+          "ci_high": 1.021633,
+          "p_cluster": 0.064303
+        },
+        "grp_fConverted (OS-Verified)": {
+          "or": 2.598348,
+          "ci_low": 0.89726,
+          "ci_high": 7.524479,
+          "p_cluster": 0.07838
+        },
+        "grp_fConverted (Surrogate-Only)": {
+          "or": 0.669841,
+          "ci_low": 0.321631,
+          "ci_high": 1.395036,
+          "p_cluster": 0.284367
+        },
+        "is_heme": {
+          "or": 0.755129,
+          "ci_low": 0.451526,
+          "ci_high": 1.262874,
+          "p_cluster": 0.284406
+        }
+      },
+      "glm_solid_only_clustered": {
+        "(Intercept)": {
+          "or": 0.868246,
+          "ci_low": 0.567533,
+          "ci_high": 1.328296,
+          "p_cluster": 0.514867
+        },
+        "is_aa_num": {
+          "or": 1.525171,
+          "ci_low": 0.700318,
+          "ci_high": 3.321558,
+          "p_cluster": 0.287801
+        },
+        "is_sa": {
+          "or": 0.046631,
+          "ci_low": 0.016094,
+          "ci_high": 0.135112,
+          "p_cluster": 0
+        }
+      }
+    }
+  },
+  "python_r_parity": {
+    "n_checks": 14,
+    "max_abs_delta": 0.0,
+    "all_pass": true,
+    "details": [
+      {
+        "metric": "CIF_5yr_os_conv_pct",
+        "python": 18.52,
+        "r": 18.52,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "CIF_5yr_surr_conv_pct",
+        "python": 29.47,
+        "r": 29.47,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "CIF_5yr_withdrawn_pct",
+        "python": 10.93,
+        "r": 10.93,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "CIF_10yr_any_conv_pct",
+        "python": 71.01,
+        "r": 71.01,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "CIF_5yr_anyconv_Underway-at-AA",
+        "python": 56.25,
+        "r": 56.25,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "CIF_5yr_anyconv_Post-AA Initiated",
+        "python": 7.43,
+        "r": 7.43,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "KM_pcomp_median_yr",
+        "python": 3.3,
+        "r": 3.3,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "dual_engine_kappa",
+        "python": 0.6582,
+        "r": 0.6582,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "dual_engine_ac1",
+        "python": 0.7446,
+        "r": 0.7446,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "underway_fdora_fisher_p",
+        "python": 0.001752,
+        "r": 0.001752,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "ema_median_lag_mo",
+        "python": 10.15,
+        "r": 10.15,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "pmda_median_lag_mo",
+        "python": 24.18,
+        "r": 24.18,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "esmo_scb_aa_pct",
+        "python": 28.07,
+        "r": 28.07,
+        "abs_delta": 0.0
+      },
+      {
+        "metric": "esmo_scb_regular_pct",
+        "python": 39.77,
+        "r": 39.77,
+        "abs_delta": 0.0
+      }
+    ]
+  }
+}

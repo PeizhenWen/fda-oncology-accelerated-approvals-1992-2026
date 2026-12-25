@@ -1,0 +1,67 @@
+{
+  "total_files": 12,
+  "code_files": 4,
+  "results_files": 8,
+  "files": [
+    {
+      "path": "code/01_download_full_data.py",
+      "bytes": 22121,
+      "sha256": "ea6ca81569445b624dc185379f173112d612f95e2df9ca1c0d56a8fd76b4c210"
+    },
+    {
+      "path": "code/02_analyze_p13.py",
+      "bytes": 153630,
+      "sha256": "224ab596a51d2d893ef9cf0c867448cb64b3921699c9279062e775532afc31e8"
+    },
+    {
+      "path": "code/02b_r_p13_cmprsk.R",
+      "bytes": 19548,
+      "sha256": "00c6bd1452b73f11180adad785af6041222d09cc6b4269e2acd5b57e3046ce4d"
+    },
+    {
+      "path": "code/04_make_figures.py",
+      "bytes": 32266,
+      "sha256": "8aed8bcbbf558d9bb4846049c9b3ef18603ff9bc6ae990e9ce73891e161c7cf9"
+    },
+    {
+      "path": "results/master_results.json",
+      "bytes": 44603,
+      "sha256": "3de974dded6ff44c62646c220b799da65e9fb97c8c055d978ffbf29450268f45"
+    },
+    {
+      "path": "results/p13_esmo_linked_scorecards.csv",
+      "bytes": 84621,
+      "sha256": "e28ed24dc379793cf0e323c2a65f25c9a8faf6a0605fd7ffcb1ddb390ab74539"
+    },
+    {
+      "path": "results/p13_master_aa_cohort.csv",
+      "bytes": 147930,
+      "sha256": "12e9ebdb5c9e38118d32c318fe6f6f85b4f39032d4e2ec064804adfcdf6602c3"
+    },
+    {
+      "path": "results/p13_multiverse_20_specs.csv",
+      "bytes": 2161,
+      "sha256": "72d68e8ae5266f881e6c8fd64ae558d743308d40a707ec01bedf78ea1c1ea5d4"
+    },
+    {
+      "path": "results/p13_pmr_audit_213.csv",
+      "bytes": 41054,
+      "sha256": "dd0e8495c536ea4e97510503a3f94ddbefa29bd946857cfbe5e416d8d7e57497"
+    },
+    {
+      "path": "results/p13_transcontinental_drugs.csv",
+      "bytes": 97752,
+      "sha256": "d2f199030b93f08e006ca40d8b8230b6c2018a27470165b4092eaad6507bd3c0"
+    },
+    {
+      "path": "results/p13_withdrawn_exposure.csv",
+      "bytes": 27117,
+      "sha256": "5b76bc0ac8a0f05ec5f0f00bb6d982c324b510307e6c8872defa76be96b9e4fb"
+    },
+    {
+      "path": "results/r_p13_exact_stats.json",
+      "bytes": 13820,
+      "sha256": "ee8a40926b85c3cfa3a6f5feb787bbcbc3138e45a89dfa14805037fb55699d14"
+    }
+  ]
+}
