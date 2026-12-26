@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Article 59 (P13) — Final Independent R 4.5.3 Cross-Verification Engine
+# Article 59 (P13) — Stage-2 Independent R 4.5.3 Cross-Verification Engine
 # Runs independent cmprsk::cuminc, cmprsk::crr (Fine-Gray sHR + drug-level cluster
 # bootstrap 95% CIs, B = 500), drug-clustered survival::coxph (cause-specific HR),
 # right-censored KM completion time (survival::survfit), sandwich::vcovCL drug-clustered
@@ -14,13 +14,9 @@ suppressPackageStartupMessages({
   library(jsonlite)
 })
 
-args <- commandArgs(trailingOnly = TRUE)
-cmd_args <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", cmd_args, value = TRUE)
-script_dir <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg[1]))) else getwd()
-base_dir <- if (length(args) >= 1) args[1] else normalizePath(file.path(script_dir, ".."))
-res_dir  <- file.path(base_dir, "results")
-ver_dir  <- file.path(base_dir, "environment")
+base_dir <- str(Path(__file__).resolve().parents[1])
+res_dir  <- file.path(base_dir, "_WORK", "03_results")
+ver_dir  <- file.path(base_dir, "_WORK", "06_verification")
 
 aa   <- read.csv(file.path(res_dir, "p13_master_aa_cohort.csv"), stringsAsFactors = FALSE)
 drg  <- read.csv(file.path(res_dir, "p13_transcontinental_drugs.csv"), stringsAsFactors = FALSE)
@@ -325,6 +321,122 @@ wd_pre  <- wd$fu_years[grepl("^Pre-FDORA", wd$wd_era)]
 wd_post <- wd$fu_years[grepl("^Post-FDORA", wd$wd_era)]
 wt_wd <- wilcox.test(wd_post, wd_pre, conf.int = TRUE)
 
+# =====================================================================
+# 8. v4.1 Sensitivity Suite (Arbitration A59-01, A59-04, A59-05, A59-06, A59-07)
+# =====================================================================
+# 8a. Baseline Day-0 Ascertainable Cohort (n = 202: includes 2 Day-0 non-starters
+#     Copiktra FL [never initiated, wd 3.23 yr] & Gavreto MTC [0-enr wd, 2.63 yr] in Not-Underway)
+a202 <- aa[aa$ct_link_source != "Unlinked_PreCTgov", ]
+a202$uw <- ifelse(!is.na(a202$underway_at_aa) & a202$underway_at_aa == 1, 1L, 0L)
+a202$uw_lbl <- ifelse(a202$uw == 1, "Underway-at-AA", "Not-Underway-at-AA")
+a202$cr_any <- ifelse(a202$cr_state %in% c(1, 2), 1L, ifelse(a202$cr_state == 3, 2L, 0L))
+a202$is_solid   <- as.integer(a202$malignancy_class == "Solid Tumor")
+a202$is_sa_piv  <- as.integer(a202$pivotal_randomized == 0)
+a202$is_bm      <- as.integer(a202$biomarker_selected)
+a202$is_bt      <- as.integer(a202$era_code == 1)
+a202$is_post_fd <- as.integer(a202$era_code == 2)
+
+ci202 <- cuminc(ftime = a202$fu_years, fstatus = a202$cr_any, group = a202$uw_lbl, cencode = 0)
+m202_uw <- matrix(c(
+  sum(a202$uw[a202$era_code == 2] == 1), sum(a202$uw[a202$era_code == 2] == 0),
+  sum(a202$uw[a202$era_code < 2] == 1),  sum(a202$uw[a202$era_code < 2] == 0)
+), nrow = 2, byrow = TRUE)
+ft202_uw <- fisher.test(m202_uw)
+
+fg202_any <- fit_crr_clustered(a202, "cr_any", failcode = 1, B = 500, seed = 20261225)
+fg202_os  <- fit_crr_clustered(a202, "cr_state", failcode = 1, B = 500, seed = 20261226)
+fg202_wd  <- fit_crr_clustered(a202, "cr_any", failcode = 2, B = 500, seed = 20261227)
+
+cox202_any <- coxph(Surv(fu_years, cr_any == 1) ~ uw + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = a202, cluster = inn)
+cox202_os  <- coxph(Surv(fu_years, cr_state == 1) ~ uw + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = a202, cluster = inn)
+cox202_wd  <- coxph(Surv(fu_years, cr_any == 2) ~ uw + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = a202, cluster = inn)
+
+# Proportional hazards diagnostics (Schoenfeld tests)
+zph_info <- function(fit) {
+  z <- cox.zph(fit)$table
+  list(uw_p = round(as.numeric(z["uw", "p"]), 4), global_p = round(as.numeric(z["GLOBAL", "p"]), 4))
+}
+
+# Time-dependent Cox on n = 202 (confirmatory trial initiated 0 -> 1 at start_minus_aa_months / 12)
+a202$id_row <- seq_len(nrow(a202))
+a202$init_yr <- ifelse(a202$uw == 1, 0,
+                  ifelse(!is.na(a202$start_minus_aa_months) & !is.na(a202$underway_at_aa) & a202$underway_at_aa == 0,
+                         as.numeric(a202$start_minus_aa_months) / 12.0, NA_real_))
+td_rows <- list()
+for (i in seq_len(nrow(a202))) {
+  r <- a202[i, ]
+  ft <- r$fu_years
+  if (r$uw == 1) {
+    td_rows[[length(td_rows) + 1]] <- data.frame(id = r$id_row, inn = r$inn, t1 = 0, t2 = ft, init = 1L, ev_any = as.integer(r$cr_any == 1), ev_wd = as.integer(r$cr_any == 2), is_solid = r$is_solid, is_sa_piv = r$is_sa_piv, is_bm = r$is_bm, is_bt = r$is_bt, is_post_fd = r$is_post_fd)
+  } else if (is.na(r$init_yr) || r$init_yr >= ft) {
+    td_rows[[length(td_rows) + 1]] <- data.frame(id = r$id_row, inn = r$inn, t1 = 0, t2 = ft, init = 0L, ev_any = as.integer(r$cr_any == 1), ev_wd = as.integer(r$cr_any == 2), is_solid = r$is_solid, is_sa_piv = r$is_sa_piv, is_bm = r$is_bm, is_bt = r$is_bt, is_post_fd = r$is_post_fd)
+  } else {
+    td_rows[[length(td_rows) + 1]] <- data.frame(id = r$id_row, inn = r$inn, t1 = 0, t2 = r$init_yr, init = 0L, ev_any = 0L, ev_wd = 0L, is_solid = r$is_solid, is_sa_piv = r$is_sa_piv, is_bm = r$is_bm, is_bt = r$is_bt, is_post_fd = r$is_post_fd)
+    td_rows[[length(td_rows) + 1]] <- data.frame(id = r$id_row, inn = r$inn, t1 = r$init_yr, t2 = ft, init = 1L, ev_any = as.integer(r$cr_any == 1), ev_wd = as.integer(r$cr_any == 2), is_solid = r$is_solid, is_sa_piv = r$is_sa_piv, is_bm = r$is_bm, is_bt = r$is_bt, is_post_fd = r$is_post_fd)
+  }
+}
+td_df <- do.call(rbind, td_rows)
+cox_td_wd <- coxph(Surv(t1, t2, ev_wd) ~ init + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = td_df, cluster = inn)
+
+# 8b. Clustering sensitivities (1-obs-per-trial for initiation & completion; drug-level withdrawal)
+ct_ord <- ct_sub[order(ct_sub$aa_date), ]
+u_tr1 <- ct_ord[!duplicated(ct_ord$ct_nct), ]
+m_tr1 <- matrix(c(
+  sum(u_tr1$uw[u_tr1$era_code == 2] == 1), sum(u_tr1$uw[u_tr1$era_code == 2] == 0),
+  sum(u_tr1$uw[u_tr1$era_code < 2] == 1),  sum(u_tr1$uw[u_tr1$era_code < 2] == 0)
+), nrow = 2, byrow = TRUE)
+ft_tr1 <- fisher.test(m_tr1)
+cox_tr1_any <- coxph(Surv(fu_years, cr_any == 1) ~ uw + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = u_tr1, cluster = inn)
+
+km_ord <- km_df[order(km_df$aa_date), ]
+km_u1 <- km_ord[!duplicated(km_ord$ct_nct), ]
+sf_u1_tab <- summary(survfit(Surv(t_pc, e_pc) ~ 1, data = km_u1))$table
+
+wd_drg_med <- aggregate(fu_years ~ inn + wd_era, data = wd, FUN = median)
+wt_wd_drg <- wilcox.test(
+  wd_drg_med$fu_years[grepl("^Post-FDORA", wd_drg_med$wd_era)],
+  wd_drg_med$fu_years[grepl("^Pre-FDORA", wd_drg_med$wd_era)],
+  conf.int = TRUE
+)
+
+# 8c. Past-dated non-ACTUAL pcomp sensitivity (treating 6 past-dated non-ACTUAL records as completed vs censored)
+km_past <- km_df
+past_mask <- (km_past$e_pc == 0) & !is.na(km_past$ct_primary_completion) & (km_past$ct_primary_completion != "") & (as.Date(km_past$ct_primary_completion) <= as.Date("2026-12-14"))
+km_past$e_pc_sens <- ifelse(past_mask, 1L, km_past$e_pc)
+km_past$t_pc_sens <- ifelse(past_mask, pmax(0.01, as.numeric(as.Date(km_past$ct_primary_completion) - as.Date(km_past$aa_date)) / 365.25), km_past$t_pc)
+sf_past_tab <- summary(survfit(Surv(t_pc_sens, e_pc_sens) ~ 1, data = km_past))$table
+
+# 8d. Algorithmic matcher common-sample comparison (n = 189)
+both_al <- aa[!is.na(aa$underway_at_aa) & aa$underway_at_aa != "" & !is.na(aa$algo_only_underway_at_aa) & aa$algo_only_underway_at_aa != "", ]
+both_al$uw_pmr <- as.integer(both_al$underway_at_aa)
+both_al$uw_al  <- as.integer(both_al$algo_only_underway_at_aa)
+both_al$cr_any <- ifelse(both_al$cr_state %in% c(1, 2), 1L, ifelse(both_al$cr_state == 3, 2L, 0L))
+both_al$is_solid <- as.integer(both_al$malignancy_class == "Solid Tumor")
+both_al$is_sa_piv <- as.integer(both_al$pivotal_randomized == 0)
+both_al$is_bm <- as.integer(both_al$biomarker_selected)
+both_al$is_bt <- as.integer(both_al$era_code == 1)
+both_al$is_post_fd <- as.integer(both_al$era_code == 2)
+cox_al_com  <- coxph(Surv(fu_years, cr_any == 1) ~ uw_al  + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = both_al, cluster = inn)
+cox_pmr_com <- coxph(Surv(fu_years, cr_any == 1) ~ uw_pmr + is_solid + is_sa_piv + is_bm + is_bt + is_post_fd, data = both_al, cluster = inn)
+
+# 8e. International common-calendar-cutoff (Feb 19, 2026) paired Cox & n=73 paired medians
+common_cut <- as.Date("2026-02-19")
+ema_ev_cc  <- ifelse(!is.na(ema_dt) & grepl("^(Authorised|Withdrawn / Lapsed)", drg_pw$ema_status) & ema_dt <= common_cut, 1L, 0L)
+pmda_ev_cc <- ifelse(!is.na(pmda_dt) & drg_pw$pmda_approved == 1 & pmda_dt <= common_cut, 1L, 0L)
+ema_t_cc   <- as.numeric(ifelse(ema_ev_cc == 1, ema_dt - orig_dt, common_cut - orig_dt)) / 30.4375
+pmda_t_cc  <- as.numeric(ifelse(pmda_ev_cc == 1, pmda_dt - orig_dt, common_cut - orig_dt)) / 30.4375
+ff_cc <- (ema_t_cc > 0) & (pmda_t_cc > 0)
+df_cox_cc <- data.frame(
+  inn    = c(drg_pw$inn[ff_cc], drg_pw$inn[ff_cc]),
+  agency = factor(c(rep("EMA", sum(ff_cc)), rep("PMDA", sum(ff_cc))), levels = c("EMA", "PMDA")),
+  time_m = c(ema_t_cc[ff_cc], pmda_t_cc[ff_cc]),
+  event  = c(ema_ev_cc[ff_cc], pmda_ev_cc[ff_cc])
+)
+cox_cc <- coxph(Surv(time_m, event) ~ agency, data = df_cox_cc, cluster = inn)
+sr_cc  <- summary(cox_cc)$coefficients
+b_cc <- sr_cc[1, "coef"]; se_cc <- sr_cc[1, "robust se"]
+ema_in_pw_lags <- as.numeric(drg_pw$ema_lag_from_orig_mo); ema_in_pw_lags <- ema_in_pw_lags[!is.na(ema_in_pw_lags)]
+
 out <- list(
   r_version = R.version.string,
   n_aa = nrow(aa),
@@ -378,13 +490,92 @@ out <- list(
     pmda_hl_ci = round(as.numeric(wt_pmda$conf.int), 2),
     pmda_wilcox_p = round(as.numeric(wt_pmda$p.value), 6),
     paired_both_n = nrow(both),
+    paired_both_ema_median_mo = round(median(as.numeric(both$ema_lag_from_orig_mo)), 2),
+    paired_both_ema_iqr = round(as.numeric(quantile(as.numeric(both$ema_lag_from_orig_mo), c(0.25, 0.75))), 2),
+    paired_both_pmda_median_mo = round(median(as.numeric(both$pmda_lag_from_orig_mo)), 2),
+    paired_both_pmda_iqr = round(as.numeric(quantile(as.numeric(both$pmda_lag_from_orig_mo), c(0.25, 0.75))), 2),
+    ema_in_pmda_win_n = length(ema_in_pw_lags),
+    ema_in_pmda_win_median_mo = round(median(ema_in_pw_lags), 2),
+    ema_in_pmda_win_iqr = round(as.numeric(quantile(ema_in_pw_lags, c(0.25, 0.75))), 2),
     paired_pmda_minus_ema_hl_mo = round(as.numeric(wt_pair$estimate), 2),
     paired_pmda_minus_ema_p = round(as.numeric(wt_pair$p.value), 6),
     paired_cox_fda_first_n = as.integer(sum(fda_first_mask)),
     paired_cox_excl_pre_fda_n = as.integer(n_excl_pre_fda_cox),
     paired_cox_pmda_vs_ema_hr = round(exp(b_r), 6),
     paired_cox_pmda_vs_ema_ci = c(round(exp(b_r - 1.96 * se_r), 6), round(exp(b_r + 1.96 * se_r), 6)),
-    paired_cox_pmda_vs_ema_p  = round(as.numeric(sr_reg[1, "Pr(>|z|)"]), 6)
+    paired_cox_pmda_vs_ema_p  = round(as.numeric(sr_reg[1, "Pr(>|z|)"]), 6),
+    common_cutoff_20260219_n = as.integer(sum(ff_cc)),
+    common_cutoff_20260219_ema_ev = as.integer(sum(ema_ev_cc[ff_cc])),
+    common_cutoff_20260219_pmda_ev = as.integer(sum(pmda_ev_cc[ff_cc])),
+    common_cutoff_20260219_cox_hr = round(exp(b_cc), 6),
+    common_cutoff_20260219_cox_ci = c(round(exp(b_cc - 1.96 * se_cc), 6), round(exp(b_cc + 1.96 * se_cc), 6)),
+    common_cutoff_20260219_cox_p  = round(as.numeric(sr_cc[1, "Pr(>|z|)"]), 6)
+  ),
+  day0_ascertainable_202 = list(
+    n = nrow(a202),
+    n_underway = as.integer(sum(a202$uw == 1)),
+    n_not_underway = as.integer(sum(a202$uw == 0)),
+    post_fdora_k = as.integer(m202_uw[1, 1]),
+    post_fdora_n = as.integer(sum(m202_uw[1, ])),
+    pre_fdora_k = as.integer(m202_uw[2, 1]),
+    pre_fdora_n = as.integer(sum(m202_uw[2, ])),
+    fisher_p = round(as.numeric(ft202_uw$p.value), 6),
+    cif_5yr = list(
+      underway_any_conv = get_cif_at(ci202, "Underway-at-AA", 1, 5.0),
+      not_underway_any_conv = get_cif_at(ci202, "Not-Underway-at-AA", 1, 5.0),
+      gray_p_any_conv = round(as.numeric(ci202$Tests[1, "pv"]), 6),
+      underway_withdrawn = get_cif_at(ci202, "Underway-at-AA", 2, 5.0),
+      not_underway_withdrawn = get_cif_at(ci202, "Not-Underway-at-AA", 2, 5.0),
+      gray_p_withdrawn = round(as.numeric(ci202$Tests[2, "pv"]), 6)
+    ),
+    fine_gray_any_conv_uw = fg202_any$underway_at_aa,
+    fine_gray_os_conv_uw  = fg202_os$underway_at_aa,
+    fine_gray_withdrawn_uw = fg202_wd$underway_at_aa,
+    cox_any_conv_uw = extract_cox(cox202_any)$uw,
+    cox_os_conv_uw  = extract_cox(cox202_os)$uw,
+    cox_withdrawn_uw = extract_cox(cox202_wd)$uw,
+    ph_zph_200 = list(any = zph_info(cox_any), os = zph_info(cox_os), wd = zph_info(cox_wd)),
+    ph_zph_202 = list(any = zph_info(cox202_any), os = zph_info(cox202_os), wd = zph_info(cox202_wd)),
+    time_dependent_cox_wd = extract_cox(cox_td_wd)$init,
+    time_dependent_pre_init_conv_events = as.integer(sum(td_df$ev_any[td_df$init == 0])),
+    time_dependent_pre_init_wd_events   = as.integer(sum(td_df$ev_wd[td_df$init == 0]))
+  ),
+  clustering_sensitivities = list(
+    one_obs_per_trial_n = nrow(u_tr1),
+    one_obs_per_trial_post_k = as.integer(m_tr1[1, 1]),
+    one_obs_per_trial_post_n = as.integer(sum(m_tr1[1, ])),
+    one_obs_per_trial_pre_k  = as.integer(m_tr1[2, 1]),
+    one_obs_per_trial_pre_n  = as.integer(sum(m_tr1[2, ])),
+    one_obs_per_trial_fisher_p = round(as.numeric(ft_tr1$p.value), 6),
+    one_obs_per_trial_cox_any_uw = extract_cox(cox_tr1_any)$uw,
+    one_obs_per_trial_km_n = as.integer(sf_u1_tab["records"]),
+    one_obs_per_trial_km_events = as.integer(sf_u1_tab["events"]),
+    one_obs_per_trial_km_median_yr = round(as.numeric(sf_u1_tab["median"]), 2),
+    one_obs_per_trial_km_ci_low_yr = round(as.numeric(sf_u1_tab["0.95LCL"]), 2),
+    one_obs_per_trial_km_ci_high_yr = round(as.numeric(sf_u1_tab["0.95UCL"]), 2),
+    drug_level_wd_n_pre = as.integer(sum(grepl("^Pre-FDORA", wd_drg_med$wd_era))),
+    drug_level_wd_n_post = as.integer(sum(grepl("^Post-FDORA", wd_drg_med$wd_era))),
+    drug_level_wd_pre_med_yr = round(median(wd_drg_med$fu_years[grepl("^Pre-FDORA", wd_drg_med$wd_era)]), 2),
+    drug_level_wd_post_med_yr = round(median(wd_drg_med$fu_years[grepl("^Post-FDORA", wd_drg_med$wd_era)]), 2),
+    drug_level_wd_wilcox_p = round(as.numeric(wt_wd_drg$p.value), 6)
+  ),
+  pcomp_past_est_sensitivity = list(
+    n_past_non_actual = as.integer(sum(past_mask)),
+    events = as.integer(sf_past_tab["events"]),
+    median_yr = round(as.numeric(sf_past_tab["median"]), 2),
+    ci_low_yr = round(as.numeric(sf_past_tab["0.95LCL"]), 2),
+    ci_high_yr = round(as.numeric(sf_past_tab["0.95UCL"]), 2)
+  ),
+  algo_common_sample = list(
+    algo_total_n = nrow(al_sub),
+    common_n = nrow(both_al),
+    agree_n = as.integer(sum(both_al$uw_pmr == both_al$uw_al)),
+    agree_pct = round(mean(both_al$uw_pmr == both_al$uw_al) * 100, 1),
+    agree_conv_pct = round(mean(both_al$uw_pmr[both_al$status_2026 == "Converted"] == both_al$uw_al[both_al$status_2026 == "Converted"]) * 100, 1),
+    agree_wd_pct   = round(mean(both_al$uw_pmr[both_al$status_2026 == "Withdrawn"] == both_al$uw_al[both_al$status_2026 == "Withdrawn"]) * 100, 1),
+    agree_ong_pct  = round(mean(both_al$uw_pmr[both_al$status_2026 == "Ongoing"]   == both_al$uw_al[both_al$status_2026 == "Ongoing"]) * 100, 1),
+    cox_algo_uw = extract_cox(cox_al_com)$uw_al,
+    cox_pmr_uw  = extract_cox(cox_pmr_com)$uw_pmr
   ),
   withdrawal_era_wilcox = list(
     pre_n = length(wd_pre),

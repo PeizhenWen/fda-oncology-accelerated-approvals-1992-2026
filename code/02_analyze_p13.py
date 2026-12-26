@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Article 59 (P13) — Final Rebuilt 34-Year FDA Oncology Accelerated Approval Lifecycle,
+Article 59 (P13) — Stage-2 Rebuilt 34-Year FDA Oncology Accelerated Approval Lifecycle,
 Pre-vs-Post-FDORA Confirmatory Compliance, Pre-Withdrawal Market Exposure,
 Transcontinental FDA-EMA-PMDA Divergence & ESMO-MCBS Clinical Value Pipeline (Python 3.10)
 
-Final P0 Remediation Guarantees (2026-12-25):
+Stage-2 P0 Remediation Guarantees (2026-12-25):
   1. ZERO future-outcome leakage: removed the +8.0 post-outcome trial-selection bonus;
      primary trial linkage uses FDA PMR / approval-letter verified confirmatory NCTs plus
      strictly outcome-blind, drug-verified, non-WITHDRAWN (>0 enrollment) fallback matching,
@@ -34,8 +34,6 @@ import math
 import os
 import re
 import subprocess
-import sys
-import shutil
 import zipfile
 from datetime import datetime, date
 from pathlib import Path
@@ -44,7 +42,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(str(Path(__file__).resolve().parents[1]))
 RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
 PRIM_DIR = RAW_DIR / "primary"
 VAL_DIR = RAW_DIR / "validation"
@@ -152,7 +150,8 @@ def classify_modality(inn, app_num):
 
 
 def classify_malignancy(ind_txt):
-    s = ind_txt.lower()
+    # Strip "anaplastic lymphoma kinase" (ALK) so ALK+ NSCLC is never misclassified as lymphoma
+    s = ind_txt.lower().replace("anaplastic lymphoma kinase", "")
     heme_kw = (
         "leukemia", "leukaemia", "lymphoma", "myeloma", "myelodysplastic", "myelofibrosis",
         "polycythemia", "waldenstrom", "amyloidosis", "hodgkin", "mantle cell", "follicular",
@@ -182,7 +181,7 @@ def classify_tumor_site(ind_txt):
         return "Biliary/CCA"
     if any(k in s for k in ("gastric", "gastroesophageal", "esophageal")):
         return "Gastroesophageal"
-    if any(k in s for k in ("ovarian", "fallopian", "peritoneal", "cervical", "endometrial")):
+    if any(k in s for k in ("ovarian", "ovary", "fallopian", "peritoneal", "cervical", "endometrial")):
         return "Gynecologic"
     if any(k in s for k in ("prostate", "mcrpc")):
         return "Prostate"
@@ -204,7 +203,7 @@ def classify_tumor_site(ind_txt):
         return "Tissue-Agnostic/Multi-Solid"
     if any(k in s for k in ("multiple myeloma", "myeloma", "amyloidosis")):
         return "Myeloma/Amyloidosis"
-    if any(k in s for k in ("leukemia", "leukaemia", "cml", "cll", "aml", "all", "myelofibrosis")):
+    if any(k in s for k in ("leukemia", "leukaemia", "myelofibrosis")) or re.search(r"\b(cml|cll|aml|all)\b", s):
         return "Leukemia/MPN"
     if any(k in s for k in ("lymphoma", "hodgkin", "dlbcl", "follicular", "mantle cell", "marginal zone", "ptcl", "alcl", "pcnsl")):
         return "Lymphoma"
@@ -427,7 +426,7 @@ INDICATION_CONVERSION_ADJUDICATION = {
 
 # ==============================================================================
 # FULL-COHORT FDA PMR / APPROVAL-LETTER VERIFIED CONFIRMATORY TRIAL REGISTRY
-# (final — 213/213 Complete Official FDA Approval/Conversion Letter Audit)
+# (v3.2.2 — 213/213 Complete Official FDA Approval/Conversion Letter Audit)
 # Keyed strictly by (app_num, aa_date_iso, sub_disambig) -> (NCT or None, FDA PMR / trial note)
 # Every link verified against official Drugs@FDA approval/conversion letters and live
 # ClinicalTrials.gov REST API v2 metadata (ctgov_v2_pmr_full_audit_20261225.json.gz).
@@ -848,7 +847,7 @@ def parse_pmda_pdf_rows(pdf_path):
 
 def main():
     print("=" * 78)
-    print("ARTICLE 59 (P13) — FINAL ZERO-LEAKAGE 34-YEAR LIFECYCLE & TRI-AGENCY AUDIT")
+    print("ARTICLE 59 (P13) — STAGE-2 ZERO-LEAKAGE 34-YEAR LIFECYCLE & TRI-AGENCY AUDIT")
     print("=" * 78)
 
     # ------------------------------------------------------------------
@@ -1634,6 +1633,8 @@ def main():
             tumor_detail = "Epithelioid Sarcoma" if "epithelioid" in ind_l else "Follicular Lymphoma (FL)"
         elif brand == "TECENTRIQ" and tumor_site == "Urothelial" and st26 == "Withdrawn":
             tumor_detail = "Urothelial (1L Cis-Ineligible)" if aa_dt.year == 2017 else "Urothelial (2L Platinum-Refractory)"
+        elif brand == "ZYDELIG" and st26 == "Withdrawn":
+            tumor_detail = "FL/SLL"
 
         enriched.append({
             "aa_id": rec_i,
@@ -2108,8 +2109,8 @@ def main():
     r_script = BASE_DIR / "_WORK" / "02_code" / "02b_r_p13_cmprsk.R"
     print("\nExecuting independent R 4.5.3 cross-verification engine (02b_r_p13_cmprsk.R)...", flush=True)
     env = dict(**os.environ)
-    if os.environ.get("R_LIBS_USER"): env["R_LIBS_USER"] = os.environ["R_LIBS_USER"]
-    proc = subprocess.run([(shutil.which("Rscript") or "Rscript"), str(r_script)], env=env, capture_output=True, text=True)
+    env["R_LIBS_USER"] = "."
+    proc = subprocess.run(["/opt/homebrew/bin/Rscript", str(r_script)], env=env, capture_output=True, text=True)
     print(proc.stdout)
     if proc.returncode != 0:
         print("R STDERR:", proc.stderr)
@@ -2203,7 +2204,7 @@ def main():
     # Assemble strictly RFC-8259 master_results.json
     master = {
         "article": "Article 59 (P13)",
-        "pipeline_version": "final_reproducible_release",
+        "pipeline_version": "v3.2.2_FullPMRAudit_ZeroLeakage",
         "generated_utc": datetime.utcnow().isoformat() + "Z",
         "study_window": "1992-12-01 to 2026-12-14",
         "agency_cutoffs": {
@@ -2391,6 +2392,7 @@ def main():
             "ema_not_authorised_n": n_ema_none,
             "pmda_window_start": "2004-04-01",
             "pmda_window_end": PMDA_CUTOFF.isoformat(),
+            "pmda_pre_window_excluded_n": int((df_drug_first["aa_date"] < "2004-04-01").sum()),
             "pmda_post_cutoff_excluded_n": n_post_pmda_cutoff,
             "pmda_window_denom": int(n_pmda_win),
             "pmda_window_approved_n": int(n_pmda_auth_win),
@@ -2399,6 +2401,10 @@ def main():
             "pmda_window_unapproved_pct": round(n_pmda_loss_win / n_pmda_win * 100, 1),
         },
         "esmo_mcbs_clinical_value": {
+            "raw_total_scorecards": int(len(esmo_all)),
+            "excluded_non_fda_approved": int(sum(1 for e in esmo_all if e["has_fda"] != 1)),
+            "excluded_ungraded_among_fda": int(sum(1 for e in esmo_all if e["has_fda"] == 1 and e["scb"] is None)),
+            "fda_approved_graded_total": int(sum(1 for e in esmo_all if e["has_fda"] == 1 and e["scb"] is not None)),
             "total_fda_scorable_included": int(len(df_esmo)),
             "excluded_unmatched_or_superseded_aa_scorecards": int(n_esmo_excluded_unmatched_aa),
             "by_pathway_group": esmo_by_grp,
@@ -2425,7 +2431,7 @@ def main():
     # Export clean stats_ledger.json at _WORK/stats_ledger.json
     ledger = {
         "article_id": "A59",
-        "version": "1.0",
+        "version": "v3.2.2",
         "generated_at": "2026-12-25",
         "cohort_flow": master["cohort_flow"],
         "lifecycle_counts": master["lifecycle_counts"],
@@ -2440,7 +2446,7 @@ def main():
     (BASE_DIR / "_WORK" / "stats_ledger.json").write_text(json.dumps(ledger, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
     py_lock = subprocess.check_output(
-        [sys.executable, "-m", "pip", "freeze"],
+        [".", "-m", "pip", "freeze"],
         text=True,
     )
     (RES_DIR / "python_requirements.lock").write_text(py_lock, encoding="utf-8")
