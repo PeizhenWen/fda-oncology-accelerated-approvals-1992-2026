@@ -391,7 +391,7 @@ def make_figure_3():
     fig.text(0.50, 0.908,
              f"Dec 2026 Verbatim EMA EPAR Audit: EU= Same-indication active ({wb['ema_same_indication_active_n']}/36 [22.2%], {wb['ema_same_indication_active_drugs_n']} drugs); "
              f"EU† Different-indication only ({wb['ema_diff_indication_only_n']}/36 [38.9%]); – None ({wb['ema_no_active_auth_n']}/36 [38.9%]).\n"
-             f"*JP* denotes molecule-level (any indication) historical PMDA approval ({wb['discordant_wd_pmda_approved_n']}/36 indications; {n_jp_drg}/{n_uniq_wd} unique drugs).",
+             f"JP* denotes molecule-level (any indication) historical PMDA approval ({wb['discordant_wd_pmda_approved_n']}/36 indications; {n_jp_drg}/{n_uniq_wd} unique drugs).",
              ha="center", fontsize=5.95, color="#475569")
     save_dual(fig, "Figure_3", copy_to_sub=True)
 

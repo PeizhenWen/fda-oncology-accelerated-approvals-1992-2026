@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-FDA Oncology Accelerated Approvals (1992–2026) — Stage-2 Rebuilt 34-Year FDA Oncology Accelerated Approval Lifecycle,
+FDA Oncology Accelerated Approvals (1992–2026) — 34-Year FDA Oncology Accelerated Approval Lifecycle,
 Pre-vs-Post-FDORA Confirmatory Compliance, Pre-Withdrawal Market Exposure,
 Transcontinental FDA-EMA-PMDA Divergence & ESMO-MCBS Clinical Value Pipeline (Python 3.10)
 
-Stage-2 P0 Remediation Guarantees (2026-12-25):
+Methodological and Integrity Guarantees:
   1. ZERO future-outcome leakage: removed the +8.0 post-outcome trial-selection bonus;
      primary trial linkage uses FDA PMR / approval-letter verified confirmatory NCTs plus
      strictly outcome-blind, drug-verified, non-WITHDRAWN (>0 enrollment) fallback matching,
@@ -463,7 +463,7 @@ INDICATION_CONVERSION_ADJUDICATION = {
 
 # ==============================================================================
 # FULL-COHORT FDA PMR / APPROVAL-LETTER VERIFIED CONFIRMATORY TRIAL REGISTRY
-# (v3.2.2 — 213/213 Complete Official FDA Approval/Conversion Letter Audit)
+# (213/213 Complete Official FDA Approval/Conversion Letter Audit)
 # Keyed strictly by (app_num, aa_date_iso, sub_disambig) -> (NCT or None, FDA PMR / trial note)
 # Every link verified against official Drugs@FDA approval/conversion letters and live
 # ClinicalTrials.gov REST API v2 metadata (ctgov_v2_pmr_full_audit_20261225.json.gz).
@@ -884,7 +884,7 @@ def parse_pmda_pdf_rows(pdf_path):
 
 def main():
     print("=" * 78)
-    print("FDA ONCOLOGY ACCELERATED APPROVALS (1992–2026) — STAGE-2 ZERO-LEAKAGE 34-YEAR LIFECYCLE & TRI-AGENCY AUDIT")
+    print("FDA ONCOLOGY ACCELERATED APPROVALS (1992–2026) — 34-YEAR LIFECYCLE & TRI-AGENCY AUDIT")
     print("=" * 78)
 
     # ------------------------------------------------------------------
@@ -2246,7 +2246,12 @@ def main():
         n_ong = int((sub_df["cr_state"] == 0).sum())
         c_sub, _ = aalen_johansen_cif(sub_df["fu_years"], sub_df["cr_state"], eval_times=(3.0, 5.0))
         sub_c = sub_df[sub_df["underway_at_aa"] != ""]
-        uw_p_pct = round(sub_c["underway_at_aa"].astype(int).mean() * 100, 1) if len(sub_c) else None
+        uw_linked_pct = round(sub_c["underway_at_aa"].astype(int).mean() * 100, 1) if len(sub_c) else None
+        if "ct_link_source" in sub_df.columns and not name.startswith(("17.", "18.", "19.", "20.")):
+            sub_b202 = sub_df[sub_df["ct_link_source"] != "Unlinked_PreCTgov"]
+            uw_p_pct = round((sub_b202["underway_at_aa"].astype(str).isin(["1", "1.0"])).mean() * 100, 1) if len(sub_b202) else None
+        else:
+            uw_p_pct = uw_linked_pct
         os_share_conv = round(n_os / n_conv * 100, 1) if n_conv else 0.0
         return {
             "spec": name, "n": n,
@@ -2259,6 +2264,7 @@ def main():
             "cif5_os_conv_pct": c_sub["5yr"]["os_conv"],
             "cif5_withdrawn_pct": c_sub["5yr"]["withdrawn"],
             "underway_pct": uw_p_pct,
+            "underway_linked200_pct": uw_linked_pct,
         }
 
     raw_rows_list = []
@@ -2431,7 +2437,7 @@ def main():
     # Assemble strictly RFC-8259 master_results.json
     master = {
         "article": "FDA Oncology Accelerated Approvals (1992–2026)",
-        "pipeline_version": "v5.1_AnalyticFG_CleanESMO_SameIndEMA",
+        "pipeline_version": "1.0.0",
         "generated_utc": datetime.utcnow().isoformat() + "Z",
         "study_window": "1992-12-01 to 2026-12-14",
         "agency_cutoffs": {

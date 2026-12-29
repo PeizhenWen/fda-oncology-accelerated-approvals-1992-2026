@@ -1,6 +1,6 @@
 {
   "article": "US FDA Oncology Accelerated Approvals, 1992-2026: OS Verification, FDORA, and US-EU-Japan Divergence",
-  "pipeline_version": "final_reproducible_20261229",
+  "pipeline_version": "1.0.0",
   "generated_utc": "2026-12-28T23:38:10.163598Z",
   "study_window": "1992-12-01 to 2026-12-14",
   "agency_cutoffs": {
@@ -876,7 +876,8 @@
       "cif5_any_conv_pct": 47.99,
       "cif5_os_conv_pct": 18.52,
       "cif5_withdrawn_pct": 10.93,
-      "underway_pct": 86.0
+      "underway_pct": 85.1,
+      "underway_linked200_pct": 86.0
     },
     {
       "spec": "02. Strict CDER-Only (Excl. 8 CBER Cell/Gene)",
@@ -892,7 +893,8 @@
       "cif5_any_conv_pct": 48.37,
       "cif5_os_conv_pct": 19.08,
       "cif5_withdrawn_pct": 11.24,
-      "underway_pct": 85.9
+      "underway_pct": 85.1,
+      "underway_linked200_pct": 85.9
     },
     {
       "spec": "03. Strict Non-Breast Sensitivity (Excl. Breast-Only)",
@@ -908,7 +910,8 @@
       "cif5_any_conv_pct": 46.34,
       "cif5_os_conv_pct": 18.2,
       "cif5_withdrawn_pct": 10.57,
-      "underway_pct": 85.6
+      "underway_pct": 84.7,
+      "underway_linked200_pct": 85.6
     },
     {
       "spec": "04. Solid Tumors Only",
@@ -924,7 +927,8 @@
       "cif5_any_conv_pct": 52.3,
       "cif5_os_conv_pct": 24.78,
       "cif5_withdrawn_pct": 13.07,
-      "underway_pct": 88.5
+      "underway_pct": 87.8,
+      "underway_linked200_pct": 88.5
     },
     {
       "spec": "05. Hematologic Malignancies Only",
@@ -940,7 +944,8 @@
       "cif5_any_conv_pct": 41.7,
       "cif5_os_conv_pct": 9.21,
       "cif5_withdrawn_pct": 7.75,
-      "underway_pct": 82.1
+      "underway_pct": 81.0,
+      "underway_linked200_pct": 82.1
     },
     {
       "spec": "06. Original-NME First-Approval AAs Only",
@@ -956,7 +961,8 @@
       "cif5_any_conv_pct": 48.01,
       "cif5_os_conv_pct": 17.09,
       "cif5_withdrawn_pct": 11.01,
-      "underway_pct": 89.1
+      "underway_pct": 87.6,
+      "underway_linked200_pct": 89.1
     },
     {
       "spec": "07. Supplemental-Indication AAs Only",
@@ -972,7 +978,8 @@
       "cif5_any_conv_pct": 48.04,
       "cif5_os_conv_pct": 20.77,
       "cif5_withdrawn_pct": 10.57,
-      "underway_pct": 81.5
+      "underway_pct": 81.5,
+      "underway_linked200_pct": 81.5
     },
     {
       "spec": "08. Single-Arm Pivotal Design Only",
@@ -988,7 +995,8 @@
       "cif5_any_conv_pct": 43.95,
       "cif5_os_conv_pct": 14.7,
       "cif5_withdrawn_pct": 10.39,
-      "underway_pct": 84.2
+      "underway_pct": 83.1,
+      "underway_linked200_pct": 84.2
     },
     {
       "spec": "09. Randomized Pivotal Trial Basis Only",
@@ -1004,7 +1012,8 @@
       "cif5_any_conv_pct": 60.81,
       "cif5_os_conv_pct": 31.53,
       "cif5_withdrawn_pct": 12.5,
-      "underway_pct": 92.9
+      "underway_pct": 92.9,
+      "underway_linked200_pct": 92.9
     },
     {
       "spec": "10. Biomarker-Selected Indications Only",
@@ -1020,7 +1029,8 @@
       "cif5_any_conv_pct": 54.99,
       "cif5_os_conv_pct": 10.61,
       "cif5_withdrawn_pct": 8.44,
-      "underway_pct": 90.8
+      "underway_pct": 89.8,
+      "underway_linked200_pct": 90.8
     },
     {
       "spec": "11. Biomarker-Unselected Indications Only",
@@ -1036,7 +1046,8 @@
       "cif5_any_conv_pct": 43.72,
       "cif5_os_conv_pct": 23.88,
       "cif5_withdrawn_pct": 12.66,
-      "underway_pct": 82.3
+      "underway_pct": 81.6,
+      "underway_linked200_pct": 82.3
     },
     {
       "spec": "12. Excl. High-Multiplicity ICIs (Pembro/Nivo/Atezo)",
@@ -1052,7 +1063,8 @@
       "cif5_any_conv_pct": 47.08,
       "cif5_os_conv_pct": 15.75,
       "cif5_withdrawn_pct": 9.09,
-      "underway_pct": 86.4
+      "underway_pct": 85.4,
+      "underway_linked200_pct": 86.4
     },
     {
       "spec": "13. Excl. COVID-19 Disruption Years (2020–2021)",
@@ -1068,7 +1080,8 @@
       "cif5_any_conv_pct": 51.65,
       "cif5_os_conv_pct": 20.97,
       "cif5_withdrawn_pct": 8.72,
-      "underway_pct": 86.8
+      "underway_pct": 86.2,
+      "underway_linked200_pct": 86.8
     },
     {
       "spec": "14. Classic Era (1992–2011)",
@@ -1084,7 +1097,8 @@
       "cif5_any_conv_pct": 44.9,
       "cif5_os_conv_pct": 16.33,
       "cif5_withdrawn_pct": 4.08,
-      "underway_pct": 71.1
+      "underway_pct": 71.1,
+      "underway_linked200_pct": 71.1
     },
     {
       "spec": "15. Breakthrough Era (2012–2022)",
@@ -1100,7 +1114,8 @@
       "cif5_any_conv_pct": 48.18,
       "cif5_os_conv_pct": 19.93,
       "cif5_withdrawn_pct": 14.12,
-      "underway_pct": 85.8
+      "underway_pct": 84.4,
+      "underway_linked200_pct": 85.8
     },
     {
       "spec": "16. Post-FDORA Era (2023–2026; max FU <5 yr)",
@@ -1116,7 +1131,8 @@
       "cif5_any_conv_pct": null,
       "cif5_os_conv_pct": null,
       "cif5_withdrawn_pct": null,
-      "underway_pct": 100.0
+      "underway_pct": 100.0,
+      "underway_linked200_pct": 100.0
     },
     {
       "spec": "17. Underway-at-AA Stratum (PMR + Blind Verified)",
@@ -1132,7 +1148,8 @@
       "cif5_any_conv_pct": 56.25,
       "cif5_os_conv_pct": 21.03,
       "cif5_withdrawn_pct": 12.82,
-      "underway_pct": 100.0
+      "underway_pct": 100.0,
+      "underway_linked200_pct": 100.0
     },
     {
       "spec": "18. Post-AA Initiated Stratum (PMR + Blind Verified)",
@@ -1148,7 +1165,8 @@
       "cif5_any_conv_pct": 7.43,
       "cif5_os_conv_pct": 3.57,
       "cif5_withdrawn_pct": 0.0,
-      "underway_pct": 0.0
+      "underway_pct": 0.0,
+      "underway_linked200_pct": 0.0
     },
     {
       "spec": "19. Strict Randomized Phase III Confirmatory Only",
@@ -1164,7 +1182,8 @@
       "cif5_any_conv_pct": 48.93,
       "cif5_os_conv_pct": 22.96,
       "cif5_withdrawn_pct": 13.38,
-      "underway_pct": 86.8
+      "underway_pct": 86.8,
+      "underway_linked200_pct": 86.8
     },
     {
       "spec": "20. Uncollapsed Raw Regulatory Actions Sensitivity",
@@ -1180,7 +1199,8 @@
       "cif5_any_conv_pct": 50.23,
       "cif5_os_conv_pct": 15.94,
       "cif5_withdrawn_pct": 9.83,
-      "underway_pct": null
+      "underway_pct": null,
+      "underway_linked200_pct": null
     }
   ],
   "r_4_5_3_cross_verification": {
