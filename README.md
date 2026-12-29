@@ -1,4 +1,4 @@
-# US FDA Oncology Accelerated Approvals, 1992–2026: OS Verification, FDORA, and US–EU–Japan Divergence
+# Confirmatory Trials and Overall Survival Evidence After FDA Accelerated Approval in Oncology
 
 Reproducible Python 3.10 and R 4.5.3 statistical analysis, analytic drug-clustered Fine–Gray and cause-specific Cox competing-risks verification, proportional-hazards RMTL/piecewise/lead-time/E-value sensitivities, vector figure-generation scripts, and frozen primary-source audit ledgers accompanying the study above. All analyses rely exclusively on open-access US FDA (Drugs@FDA, openFDA SPL, CDER/CBER accelerated approval lists and letters, Federal Register), ClinicalTrials.gov v2, EU EMA EPAR (including verbatim therapeutic-indication texts), Japan PMDA, and ESMO-MCBS public datasets.
 
