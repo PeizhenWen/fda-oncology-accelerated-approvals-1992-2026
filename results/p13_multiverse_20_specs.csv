@@ -2,14 +2,14 @@ spec,n,n_conv,n_os_conv,n_surr_conv,n_withdrawn,n_ongoing,os_share_of_conv_pct,m
 01. Primary Pan-Oncology Deduplicated (CDER+CBER),213,123,41,82,36,54,33.3,17.55,26.51,47.99,18.52,10.93,86.0
 02. Strict CDER-Only (Excl. 8 CBER Cell/Gene),205,120,41,79,36,49,34.2,17.55,26.41,48.37,19.08,11.24,85.9
 03. Strict Non-Breast Sensitivity (Excl. Breast-Only),199,112,38,74,34,53,33.9,17.55,25.67,46.34,18.2,10.57,85.6
-04. Solid Tumors Only,124,73,34,39,19,32,46.6,13.64,29.51,50.0,25.92,13.7,88.0
-05. Hematologic Malignancies Only,89,50,7,43,17,22,14.0,17.55,22.48,45.26,8.66,7.28,83.1
+04. Solid Tumors Only,129,78,34,44,19,32,43.6,13.64,30.88,52.3,24.78,13.07,88.5
+05. Hematologic Malignancies Only,84,45,7,38,17,22,15.6,17.55,20.1,41.7,9.21,7.75,82.1
 06. Original-NME First-Approval AAs Only,129,69,23,46,23,37,33.3,17.55,30.4,48.01,17.09,11.01,89.1
 07. Supplemental-Indication AAs Only,84,54,18,36,13,17,33.3,10.12,21.04,48.04,20.77,10.57,81.5
 08. Single-Arm Pivotal Design Only,168,90,26,64,29,49,28.9,17.55,26.81,43.95,14.7,10.39,84.2
 09. Randomized Pivotal Trial Basis Only,45,33,15,18,7,5,45.5,13.64,25.72,60.81,31.53,12.5,92.9
-10. Biomarker-Selected Indications Only,112,63,20,43,17,32,31.7,13.64,25.92,54.62,18.09,12.14,90.8
-11. Biomarker-Unselected Indications Only,101,60,21,39,19,22,35.0,17.55,27.14,41.91,19.17,9.77,80.2
+10. Biomarker-Selected Indications Only,91,53,11,42,10,28,20.8,13.64,25.08,54.99,10.61,8.44,90.8
+11. Biomarker-Unselected Indications Only,122,70,30,40,26,26,42.9,17.55,27.58,43.72,23.88,12.66,82.3
 12. Excl. High-Multiplicity ICIs (Pembro/Nivo/Atezo),182,99,29,70,29,54,29.3,17.55,27.29,47.08,15.75,9.09,86.4
 13. Excl. COVID-19 Disruption Years (2020–2021),171,104,36,68,24,43,34.6,17.55,27.15,51.65,20.97,8.72,86.8
 14. Classic Era (1992–2011),49,42,12,30,6,1,28.6,17.55,20.41,44.9,16.33,4.08,71.1
@@ -17,5 +17,5 @@ spec,n,n_conv,n_os_conv,n_surr_conv,n_withdrawn,n_ongoing,os_share_of_conv_pct,m
 16. Post-FDORA Era (2023–2026; max FU <5 yr),42,9,3,6,1,32,33.3,3.9,31.76,,,,100.0
 17. Underway-at-AA Stratum (PMR + Blind Verified),172,100,35,65,27,45,35.0,13.64,31.61,56.25,21.03,12.82,100.0
 18. Post-AA Initiated Stratum (PMR + Blind Verified),28,12,3,9,7,9,25.0,17.22,0.0,7.43,3.57,0.0,0.0
-19. Strict Randomized Phase III Confirmatory Only,158,88,37,51,32,38,42.0,17.22,26.99,49.2,23.08,13.46,86.7
+19. Strict Randomized Phase III Confirmatory Only,159,88,37,51,32,39,42.0,17.22,26.8,48.93,22.96,13.38,86.8
 20. Uncollapsed Raw Regulatory Actions Sensitivity,246,143,41,102,39,64,28.7,17.55,31.14,50.23,15.94,9.83,

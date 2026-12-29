@@ -32,12 +32,14 @@ S_567,Solid,avelumab,NCT01772004,JAVELIN solid tumour,0,Regular Approval Benchma
 S_566,Solid,selpercatinib,NCT04194944,LIBRETTO-431,0,Regular Approval Benchmark,0,0,3,0,FDA approval November 2023,
 S_554,Solid,relacorilant,NCT05257408,ROSELLA (GOG-3073/ENGOT-ov72),0,Regular Approval Benchmark,0,0,4,1,FDA approval March 2026,EMA (CHMP) September 2026. EC decision November 2026
 S_312,Solid,nab-sirolimus,NCT02494570,AMPECT,0,Regular Approval Benchmark,1,0,3,0,FDA approval November 2021,
+S_506,Solid,telisotuzumab vedotin,NCT03539536,LUMINOSITY,1,Ongoing,1,0,3,0,FDA accelerated approval May 2025,
 S_462,Solid,afamitresgene autoleucel,NCT04044768,SPEARHEAD,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval August 2024,
 S_152,Solid,177lu-dotatate,NCT01578239,NETTER,0,Regular Approval Benchmark,0,0,4,1,FDA approval January 2018,EMA (CHMP) July 2017. EC approval September 2017
 S_583,Solid,penpulimab,NCT04974398,Study AK105-304,0,Regular Approval Benchmark,0,0,2,0,FDA approval April 2025,
 S_537,Solid,tarlatamab,NCT05740566,DeLLphi-304,1,Converted (OS-Verified),0,0,4,1,FDA approval November 2025,
 S_487,Solid,sotorasib,NCT05198934,CodeBreaK 300,0,Regular Approval Benchmark,0,0,1,0,FDA approval January 2025,
 S_378,Solid,talimogene laherparepvec,NCT00769704,OPTiM,0,Regular Approval Benchmark,0,0,3,0,FDA approval October 2015,EMA (CHMP) October 2015. EC decision December 2015
+S_280,Solid,sotorasib,NCT03600883,CodeBreaK 100,1,Ongoing,1,0,3,0,FDA accelerated approval May 2021,EMA (CHMP) conditional approval November 2021. EC decision  March 2022
 S_23,Solid,panitumumab,NCT00113763│NCT00113776,Study 20020408,0,Regular Approval Benchmark,0,0,1,0,FDA approval September 2006,EMA (CHMP) December 2007
 S_15,Solid,panitumumab,NCT00364013,PRIME,1,Converted (OS-Verified),0,0,4,1,FDA approval September 2006,EMA (CHMP) March 2011
 S_481,Solid,denosumab,NCT00396279,Study 20040215,0,Regular Approval Benchmark,1,0,3,0,FDA approval June 2013,EMA (CHMP) July 2014. EC decision September 2014
@@ -69,8 +71,8 @@ S_429,Solid,osimertinib,NCT04035486,FLAURA 2,0,Regular Approval Benchmark,0,0,3,
 S_409,Solid,capivasertib,NCT04305496,CAPItello-291,0,Regular Approval Benchmark,0,0,2,0,FDA approval November 2023,EMA (CHMP) April 2024. EC decision June 2024
 S_391,Solid,olaparib,NCT02987543,PROfound,0,Regular Approval Benchmark,0,0,2,0,FDA approval May 2020,
 S_365,Solid,olaparib,NCT03732820,PROpel,0,Regular Approval Benchmark,0,0,1,0,FDA approval May 2023,EMA (CHMP) November 2022. EC decision February 2023
-S_362,Solid,tremelimumab,NCT03164616,POSEIDON,0,Regular Approval Benchmark,0,1,A,1,FDA approval November 2022,EMA (CHMP) December 2022. EC decision April 2023
-S_358,Solid,tremelimumab,NCT03298451,HIMALAYA,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2022,EMA (CHMP) December 2022. EC approval April 2023
+S_362,Solid,tremelimumab,NCT03164616,POSEIDON,0,Regular Approval Benchmark,0,0,4,1,FDA approval November 2022,EMA (CHMP) December 2022. EC decision April 2023
+S_358,Solid,tremelimumab,NCT03298451,HIMALAYA,0,Regular Approval Benchmark,0,0,5,1,FDA approval October 2022,EMA (CHMP) December 2022. EC approval April 2023
 S_350,Solid,durvalumab,NCT03875235,TOPAZ,0,Regular Approval Benchmark,0,0,2,0,FDA approval September 2022,EMA (CHMP) November 2022. EC decision January 2023
 S_331,Solid,olaparib,NCT02032823,OlympiA,0,Regular Approval Benchmark,0,1,A,1,FDA approval March 2022,EMA (CHMP) June 2022. EC decision August 2022
 S_246,Solid,olaparib,NCT02477644,PAOLA,0,Regular Approval Benchmark,0,0,3,0,FDA approval May 2020,EMA (CHMP) September 2020. EC decision November 2020
@@ -90,7 +92,7 @@ S_59,Solid,gefitinib,NCT00322452,IPASS,0,Regular Approval Benchmark,0,0,4,1,FDA 
 S_47,Solid,olaparib,NCT00753545,Study 19,0,Regular Approval Benchmark,0,0,2,0,FDA approval August 2017,EMA (CHMP) April 2019. EC decision June 2019
 S_268,Solid,tivozanib,NCT02627963,TIVO-3,0,Regular Approval Benchmark,0,0,3,0,FDA approval March 2021,
 S_528,Solid,avutometinib,NCT04625270,RAMP-201/ENGOT-ov60,1,Ongoing,1,0,3,0,FDA approval May 2025,
-S_538,Solid,sevabertinib,NCT05099172,SOHO-01,0,Regular Approval Benchmark,1,0,2,0,FDA approval November 2025,
+S_538,Solid,sevabertinib,NCT05099172,SOHO-01,1,Ongoing,1,0,2,0,FDA approval November 2025,
 S_504,Solid,darolutamide,NCT04736199,ARANOTE,0,Regular Approval Benchmark,0,0,3,0,FDA approval June 2025,EMA (CHMP) June 2025. EC decision August 2025
 S_352,Solid,darolutamide,NCT02799602,ARASENS,0,Regular Approval Benchmark,0,0,4,1,FDA approval August 2022,EMA (CHMP) January 2023. EC decision March 2023
 S_328,Solid,sorafenib,NCT00105443,SHARP,0,Regular Approval Benchmark,0,0,3,0,FDA approval November 2007,EMA Orphan designation September 2007. Updated EMA (EPAR) November 2017
@@ -106,11 +108,14 @@ S_565,Solid,zenocutuzumab,NCT02912949,eNRGy,1,Ongoing,1,0,3,0,FDA accelerated ap
 S_564,Solid,zenocutuzumab,NCT02912949,eNRGy,1,Ongoing,1,0,3,0,FDA accelerated approval December 2024,
 S_304,Solid,pralsetinib,NCT03037385,ARROW,1,Ongoing,1,0,3,0,FDA approval December 2020,
 S_211,Solid,avapritinib,NCT02508532,NAVIGATOR,0,Regular Approval Benchmark,1,0,3,0,FDA approval January 2020,EMA (CHMP) July 2020. EC decision September 2020
+S_522,Solid,zongertinib,NCT04886804,Beamion LUNG,1,Ongoing,1,0,3,0,FDA accelerated approval August 2025,
 S_70,Solid,afatinib,NCT01523587,LUX - Lung 8,0,Regular Approval Benchmark,0,0,2,0,FDA approval July 2013,EMA (CHMP) February 2016. EC decision April 2016
 S_61,Solid,afatinib,NCT00949650,LUX - Lung 3,0,Regular Approval Benchmark,0,0,5,1,FDA approval July 2013,EMA (CHMP) July 2013. EC decision September 2013
 S_60,Solid,afatinib,NCT00949650,LUX - Lung 3,0,Regular Approval Benchmark,0,0,4,1,FDA approval July 2013,EMA (CHMP) July 2013. EC decision September 2013
 S_485,Solid,ipilimumab nivolumab,NCT04008030,CheckMate 8HW,0,Regular Approval Benchmark,0,0,4,1,FDA approval April 2025,EMA (CHMP) November 2024. EC decision January 2025
 S_477,Solid,nivolumab,NCT04025879,CheckMate-77T,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2024,EMA (CHMP) March 2025. EC decision May 2025
+S_445,Solid,repotrectinib,NCT03093116,TRIDENT,0,Regular Approval Benchmark,1,0,3,0,FDA approval November 2023,EMA (CHMP) November 2024. EC decision January 2025
+S_442,Solid,repotrectinib,NCT03093116,TRIDENT,0,Regular Approval Benchmark,1,0,3,0,FDA approval November 2023,EMA (CHMP) November 2024. EC decision January 2025
 S_416,Solid,nivolumab,NCT03036098,ChekMate 901,0,Regular Approval Benchmark,0,0,2,0,FDA approval March 2024,EMA (CHMP) April 2024. EC decision June 2024
 S_403,Solid,nivolumab,NCT04099251,CheckMate 76K,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2023,EMA (CHMP) October 2023. EC decision December 2023
 S_375,Solid,nivolumab,NCT02060188,CheckMate 142,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval August 2017. FDA regular approval April 2025,Not EMA approved as monotherapy
@@ -119,28 +124,28 @@ S_344,Solid,nivolumab,NCT03143153,CheckMate 648,0,Regular Approval Benchmark,0,0
 S_340,Solid,nivolumab,NCT02998528,CheckMate 816,0,Regular Approval Benchmark,0,1,A,1,FDA approval March 2022,EMA (CHMP) May 2023. EC decision July 2023
 S_330,Solid,relatlimab,NCT03470922,RELATIVITY-047,0,Regular Approval Benchmark,0,0,4,1,FDA approval March 2022,EMA (CHMP) July 2022. EC decision September 2022
 S_325,Solid,nivolumab,NCT02632409,CheckMate 274,1,Converted (Surrogate-Only),0,1,A,1,FDA approval August 2021,
-S_323,Solid,nivolumab,NCT03143153,CheckMate 648,0,Regular Approval Benchmark,0,1,A,1,FDA approval May 2022,EMA (CHMP) February 2022. EC decision April 2022
-S_322,Solid,ipilimumab nivolumab,NCT03143153,CheckMate 648,0,Regular Approval Benchmark,0,1,A,1,FDA approval May 2022,EMA (CHMP) February 2022. EC decision April 2022
-S_290,Solid,nivolumab,NCT02872116,CheckMate 649,0,Regular Approval Benchmark,0,1,A,1,FDA approval April 2021,EMA (CHMP) September 2021. EC decision October 2021
-S_289,Solid,nivolumab,NCT02872116,CheckMate 649,0,Regular Approval Benchmark,0,1,A,1,FDA approval April 2021,EMA (CHMP) September 2021. EC decision October 2021
+S_323,Solid,nivolumab,NCT03143153,CheckMate 648,0,Regular Approval Benchmark,0,0,4,1,FDA approval May 2022,EMA (CHMP) February 2022. EC decision April 2022
+S_322,Solid,ipilimumab nivolumab,NCT03143153,CheckMate 648,0,Regular Approval Benchmark,0,0,4,1,FDA approval May 2022,EMA (CHMP) February 2022. EC decision April 2022
+S_290,Solid,nivolumab,NCT02872116,CheckMate 649,0,Regular Approval Benchmark,0,0,4,1,FDA approval April 2021,EMA (CHMP) September 2021. EC decision October 2021
+S_289,Solid,nivolumab,NCT02872116,CheckMate 649,0,Regular Approval Benchmark,0,0,1,0,FDA approval April 2021,EMA (CHMP) September 2021. EC decision October 2021
 S_282,Solid,ipilimumab nivolumab,NCT02060188,CheckMate 142,0,Regular Approval Benchmark,1,0,3,0,FDA approval July 2018,EMA (CHMP) May 2021. EC decision July 2021.
 S_279,Solid,nivolumab,NCT02743494,CheckMate 577,0,Regular Approval Benchmark,0,1,A,1,FDA approval May 2021,EMA (CHMP) June 2021. EC decision August 2021
 S_272,Solid,nivolumab,NCT03141177,CheckMate 9ER,0,Regular Approval Benchmark,0,0,4,1,FDA approval January 2021,EMA (CHMP) February 2021. EC Decision April 2021
-S_257,Solid,ipilimumab nivolumab,NCT03215706,CheckMate 9LA,0,Regular Approval Benchmark,0,1,A,1,FDA approval May 2020,EMA (CHMP) September 2020. EC decision November 2020
+S_257,Solid,ipilimumab nivolumab,NCT03215706,CheckMate 9LA,0,Regular Approval Benchmark,0,0,4,1,FDA approval May 2020,EMA (CHMP) September 2020. EC decision November 2020
 S_251,Solid,ipilimumab nivolumab,NCT01658878,CheckMate 040,0,Regular Approval Benchmark,1,0,3,0,FDA approval March 2020,
 S_249,Solid,ipilimumab nivolumab,NCT02899299,CheckMate 743,0,Regular Approval Benchmark,0,0,3,0,FDA approval October 2020,EMA (CHMP) April 2021. EC decision June 2021
 S_240,Solid,nivolumab,NCT02387996,CheckMate 275,0,Regular Approval Benchmark,1,0,3,0,FDA approval February  2017,EMA (CHMP) April 2017. EC decision June 2017
 S_229,Solid,nivolumab,NCT02569242,ATTRACTION-3,0,Regular Approval Benchmark,0,0,3,0,FDA approval June 2020,EMA (CHMP) October 2020. EC decision December 2020
-S_222,Solid,ipilimumab nivolumab,NCT02477826,CheckMate 227,0,Regular Approval Benchmark,0,1,A,1,FDA approval May 2020,
+S_222,Solid,ipilimumab nivolumab,NCT02477826,CheckMate 227,0,Regular Approval Benchmark,0,0,4,1,FDA approval May 2020,
 S_189,Solid,nivolumab,NCT02105636,CheckMate 141,0,Regular Approval Benchmark,0,0,4,1,FDA approval November 2016,EMA (CHMP) March 2017. EC decision May 2017
 S_174,Solid,nivolumab,NCT02388906,CheckMate 238,0,Regular Approval Benchmark,0,1,B,1,FDA approval 2014,EMA (CHMP) June 2018. EC decision October 2018
 S_117,Solid,ipilimumab nivolumab,NCT02231749,CheckMate 214,0,Regular Approval Benchmark,0,0,4,1,FDA approval April 2018,EMA (CHMP) November 2018. EC decision January 2019
 S_103,Solid,nivolumab,NCT01668784,CheckMate 025,0,Regular Approval Benchmark,0,0,5,1,FDA approval November 2015,EMA (CHMP) February 2016. EC decision April 2016
-S_90,Solid,ipilimumab,NCT00324155,CA184-024,0,Regular Approval Benchmark,0,1,A,1,FDA approval 2011,EMA (CHMP) May 2011
-S_89,Solid,nivolumab,NCT01721772,CheckMate 066,0,Regular Approval Benchmark,0,1,A,1,FDA approval 2014,EMA (CHMP) April 2015. EC decision June 2015
+S_90,Solid,ipilimumab,NCT00324155,CA184-024,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2011,EMA (CHMP) May 2011
+S_89,Solid,nivolumab,NCT01721772,CheckMate 066,1,Converted (OS-Verified),0,0,4,1,FDA approval 2014,EMA (CHMP) April 2015. EC decision June 2015
 S_81,Solid,ipilimumab,NCT00094653,MDX010-20,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2011,EMA (CHMP) May 2011
-S_78,Solid,nivolumab,NCT01844505,CheckMate 067,0,Regular Approval Benchmark,0,1,A,1,FDA approval 2014,EMA (CHMP) April 2015. EC decision June 2015
-S_77,Solid,ipilimumab nivolumab,NCT01844505,CheckMate 067,0,Regular Approval Benchmark,0,1,A,1,FDA approval 2014,EMA (CHMP) April 2016. EC decision June 2016
+S_78,Solid,nivolumab,NCT01844505,CheckMate 067,1,Converted (OS-Verified),0,0,4,1,FDA approval 2014,EMA (CHMP) April 2015. EC decision June 2015
+S_77,Solid,ipilimumab nivolumab,NCT01844505,CheckMate 067,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2014,EMA (CHMP) April 2016. EC decision June 2016
 S_76,Solid,ipilimumab,NCT00636168,EORTC 18071,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2015,
 S_58,Solid,erlotinib,NCT00446225,EURTAC,0,Regular Approval Benchmark,0,0,4,1,FDA approval November 2005,EMA (CHMP) September 2013
 S_56,Solid,nivolumab,NCT01673867,CheckMate 057,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2014,EMA (CHMP) 2015
@@ -151,6 +156,7 @@ S_531,Solid,ipilimumab nivolumab,NCT04039607,CheckMate 9DW,0,Regular Approval Be
 S_191,Solid,rucaparib,NCT01968213,ARIEL3,1,Converted (Surrogate-Only),0,0,1,0,FDA approval April 2018,EMA (CHMP) December 2018. EC decision February 2019
 S_414,Solid,toripalimab,NCT02915432,POLARIS-02,0,Regular Approval Benchmark,1,0,3,0,FDA approval November 2023,
 S_541,Solid,trastuzumab deruxtecan,NCT04784715,DESTINY-Breast09,0,Regular Approval Benchmark,0,0,2,0,FDA approval December 2025,EMA (CHMP) July 2026. EC decision September 2026
+S_509,Solid,datopotamab deruxtecan,NCT04484142,TROPION-Lung05,1,Ongoing,1,0,2,0,FDA approval June 2025,
 S_510,Solid,datopotamab deruxtecan,NCT04656652,TROPION-Lung01,0,Regular Approval Benchmark,0,0,2,0,FDA approval June 2025,
 S_488,Solid,datopotamab deruxtecan,NCT05104866,TROPION-Breast01,0,Regular Approval Benchmark,0,0,3,0,FDA approval January 2025,EMA (CHMP) January 2025. EC decision March 2025
 S_486,Solid,trastuzumab deruxtecan,NCT04494425,DESTINY-Breast06,0,Regular Approval Benchmark,0,0,3,0,FDA approval January 2025,EMA (CHMP) February 2025. EC decision April 2025
@@ -177,8 +183,10 @@ S_469,Solid,selpercatinib,NCT04211337,LIBRETTO-531,1,Converted (Surrogate-Only),
 S_393,Solid,cetuximab,,,0,Regular Approval Benchmark,1,0,NEB,0,FDA approval 2004,
 S_371,Solid,abemaciclib,NCT03155997,monarchE,0,Regular Approval Benchmark,0,1,B,1,"FDA approval October 2021, FDA expansion to indication March 2023",EMA (CHMP) February 2022. EC decision April 2022
 S_364,Solid,abemaciclib,NCT02102490,MONARCH 1,0,Regular Approval Benchmark,1,0,3,0,FDA approval September 2017,
+S_357,Solid,selpercatinib,NCT03157128,LIBRETTO-001,1,Converted (Surrogate-Only),1,0,2,0,FDA accelerated approval September 2022. FDA traditional approval July 2026,EMA (CHMP) March 2024. EC decision May 2024
 S_283,Solid,pemetrexed,NCT00005636,EMPHACIS,0,Regular Approval Benchmark,0,0,3,0,FDA approval February 2004,EMA (CHMP) May 2009. EC decision July 2009
-S_226,Solid,selpercatinib,NCT03157128,LIBRETTO-001 (Cohort 3),1,Converted (Surrogate-Only),1,0,3,0,FDA approval May 2020,EMA (CHMP) December 2020. EC decision April 2021
+S_227,Solid,selpercatinib,NCT03157128,LIBRETTO-001 (Cohort 4),0,Regular Approval Benchmark,1,0,3,0,FDA approval May 2020,"EMA (CHMP) December 2020. EC decision February 2021. EMA (CHMP) positive recommendations on extensions of therapeutic indications, July 2022. EC decision September 2022"
+S_226,Solid,selpercatinib,NCT03157128,LIBRETTO-001 (Cohort 3),0,Regular Approval Benchmark,1,0,3,0,FDA approval May 2020,EMA (CHMP) December 2020. EC decision April 2021
 S_223,Solid,selpercatinib,NCT03157128,LIBRETTO-001,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval May 2020. FDA regular approval September 2022,EMA (CHMP) December 2020. EC decision April 2021
 S_218,Solid,selpercatinib,NCT03157128,LIBRETTO-001,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval May 2020. Traditional approval June 2024,EMA (CHMP) December 2020. EC decision April 2021
 S_169,Solid,ramucirumab,NCT02411448,RELAY,0,Regular Approval Benchmark,0,0,2,0,FDA approval May 2020,EMA (CHMP) December 2019. EC decision January 2020
@@ -188,7 +196,7 @@ S_140,Solid,ramucirumab,NCT02435433,REACH-2,0,Regular Approval Benchmark,0,0,1,0
 S_73,Solid,necitumumab,NCT00981058,SQUIRE,0,Regular Approval Benchmark,0,0,1,0,FDA approval November 2015,
 S_72,Solid,ramucirumab,NCT01168973,REVEL,0,Regular Approval Benchmark,0,0,1,0,FDA approval December 2014,EMA (CHMP) December 2015. EC decision February 2016
 S_66,Solid,pemetrexed,NCT00087711,JMDB,1,Converted (OS-Verified),0,0,4,1,FDA approval February 2004,EMA (CHMP) May 2009. EC decision July 2009
-S_65,Solid,pemetrexed,NCT00102804,JMEN,1,Converted (OS-Verified),0,0,4,1,FDA approval February 2004,EMA (CHMP) September 2011. EC decision November 2011
+S_65,Solid,pemetrexed,NCT00102804,JMEN,0,Regular Approval Benchmark,0,0,4,1,FDA approval February 2004,EMA (CHMP) September 2011. EC decision November 2011
 S_32,Solid,ramucirumab,NCT00917384,REGARD,0,Regular Approval Benchmark,0,0,1,0,FDA approval April 2014,EMA (CHMP) September 2014. EC decision January 2015
 S_31,Solid,ramucirumab,NCT01170663,RAINBOW,0,Regular Approval Benchmark,0,0,2,0,FDA approval November 2014,EMA (CHMP) September 2014. EC decision January 2015
 S_21,Solid,ramucirumab,NCT01183780,RAISE,0,Regular Approval Benchmark,0,0,1,0,FDA approval April 2015,EMA (CHMP) December 2015. EC decision February 2016
@@ -206,7 +214,7 @@ S_305,Solid,atezolizumab,NCT02486718,IMpower010,0,Regular Approval Benchmark,0,1
 S_232,Solid,atezolizumab,NCT02908672,IMspire150,0,Regular Approval Benchmark,0,0,3,0,FDA approval July 2020,
 S_71,Solid,bevacizumab,NCT00021060,,0,Regular Approval Benchmark,0,0,2,0,FDA approval October 2006,EMA (CHMP) Janaury 2007
 S_41,Solid,bevacizumab,NCT00262847,GOG-0218,0,Regular Approval Benchmark,0,0,3,0,FDA approval June 2018,EMA (CHMP) September 2011. EC decision November 2011
-S_24,Solid,oxaliplatin,NCT00719797,TRIBE,1,Converted (OS-Verified),0,0,2,0,FDA approval February 2004,EMA (CHMP) January 2005
+S_24,Solid,oxaliplatin,NCT00719797,TRIBE,0,Regular Approval Benchmark,0,0,2,0,FDA approval February 2004,EMA (CHMP) January 2005
 S_22,Solid,bevacizumab,NCT00025337,E3200,0,Regular Approval Benchmark,0,0,3,0,FDA approval February 2004,EMA (CHMP) January 2005
 S_19,Solid,bevacizumab,NCT00109070,AVF2107g,0,Regular Approval Benchmark,0,0,3,0,FDA approval February 2004,EMA (CHMP) January 2005
 S_4,Solid,pertuzumab,NCT00567190,CLEOPATRA,0,Regular Approval Benchmark,0,0,4,1,FDA approval June 2012,EMA (CHMP) December 2012. EC decision February 2013
@@ -274,16 +282,17 @@ S_408,Solid,pembrolizumab,NCT04003636,KEYNOTE-966,0,Regular Approval Benchmark,0
 S_402,Solid,pembrolizumab,NCT03425643,KEYNOTE-671,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2023,EMA (CHMP) February 2024. EC decision April 2024.
 S_400,Solid,pembrolizumab,NCT03675737,KEYNOTE-859,0,Regular Approval Benchmark,0,0,4,1,FDA approval November 2023,EMA (CHMP) October 2023. EC decision December 2023
 S_387,Solid,pembrolizumab,NCT01848834,KEYNOTE-012,0,Regular Approval Benchmark,1,0,1,0,FDA approval August 2016,EMA (CHMP) October 2019. EC decision December 2019
-S_386,Solid,pembrolizumab,NCT02358031,KEYNOTE-048,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2019,EMA (CHMP) March 2020
-S_385,Solid,pembrolizumab,NCT02358031,KEYNOTE-048,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2019,EMA (CHMP) October 2019. EC decision December 2019
+S_381,Solid,pembrolizumab,NCT02628067,KEYNOTE58,0,Regular Approval Benchmark,1,0,1,0,FDA approval June 2018,Not approved as monotherapy
 S_373,Solid,pembrolizumab,NCT02504372,PEARLS/KEYNOTE-091,0,Regular Approval Benchmark,0,1,A,1,FDA approval January 2023,EMA (CHMP) October 2023. EC decision December 2023
 S_359,Solid,pembrolizumab,NCT03284424,KEYNOTE-629,0,Regular Approval Benchmark,1,0,3,0,FDA approval June 2020,
 S_356,Solid,pembrolizumab,NCT02335424,KEYNOTE-052,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval May 2017 full approval August 2021,
 S_339,Solid,pembrolizumab,NCT03553836,KEYNOTE-716,0,Regular Approval Benchmark,0,1,A,1,FDA approval December 2021,"EMA (CHMP) positive recommendations on extensions of therapeutic indications, May 2022. EC decision July 2022 previous approval EMA (CHMP) October 2018. EC decision December 2018"
 S_337,Solid,pembrolizumab,NCT03517449,KEYNOTE-775,1,Converted (OS-Verified),0,0,4,1,FDA approval July 2020,
+S_335,Solid,pembrolizumab,NCT02628067,KEYNOTE58,0,Regular Approval Benchmark,1,0,3,0,FDA approval is tumour agnostic,EMA (CHMP) March 2022. EC decision May 2022
 S_332,Solid,pembrolizumab,NCT02460198,KEYNOTE64,0,Regular Approval Benchmark,1,0,3,0,FDA approval June 2020,EMA (CHMP) May 2022
-S_327,Solid,pembrolizumab,NCT01866319 | NCT03486873,KEYNOTE-006,0,Regular Approval Benchmark,0,1,A,1,FDA approval December 2015,"EMA (CHMP) positive recommendations on extensions of therapeutic indications, May 2022. EC decision July 2022 EMA (CHMP) May 2015. EC decision July 2015"
+S_327,Solid,pembrolizumab,NCT01866319 | NCT03486873,KEYNOTE-006,1,Converted (OS-Verified),0,0,4,1,FDA approval December 2015,"EMA (CHMP) positive recommendations on extensions of therapeutic indications, May 2022. EC decision July 2022 EMA (CHMP) May 2015. EC decision July 2015"
 S_326,Solid,pembrolizumab,NCT02267603,KEYNOTE-017,1,Converted (Surrogate-Only),1,0,3,0,FDA approval December 2018,
+S_320,Solid,pembrolizumab,NCT02628067,KEYNOTE58,0,Regular Approval Benchmark,1,0,3,0,FDA approval March 2022,EMA (CHMP) March 2022. EC decision May 2022
 S_319,Solid,pembrolizumab,NCT02628067,KEYNOTE58,1,Converted (Surrogate-Only),1,0,3,0,FDA approval June 2020,
 S_318,Solid,pembrolizumab,NCT03615326,KEYNOTE-811,1,Converted (OS-Verified),0,0,3,0,"FDA accelerated approval May 2021, FDA amended approval November 2023. FDA traditional approval, March 2025",EMA (CHMP) July 2023. EC decision August 2023
 S_314,Solid,belzutifan,NCT03401788,MK-6482 (Study 004),0,Regular Approval Benchmark,1,0,3,0,FDA approval August 2021,EMA (CHMP) December 2024. EC decision February 2025
@@ -296,25 +305,22 @@ S_306,Solid,pembrolizumab,NCT03635567,KEYNOTE-826,1,Converted (OS-Verified),0,0,
 S_301,Solid,pembrolizumab,NCT02563002,KEYNOTE77,0,Regular Approval Benchmark,0,0,4,1,FDA approval June 2020,EMA (CHMP) December 2020. EC decision January 2021
 S_294,Solid,pembrolizumab,NCT02628067,KEYNOTE58 - Cohort K,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval May 2017,Not EMA approved as a dMMR/MSI-H tumour-agnostic indication but for specific tumour types.
 S_285,Solid,pembrolizumab,NCT03036488,KEYNOTE-522,0,Regular Approval Benchmark,0,1,B,1,FDA approval July 2021,EMA (CHMP) April 2022. EC decision May 2022
-S_278,Solid,pembrolizumab,NCT02256436,KEYNOTE-045,0,Regular Approval Benchmark,0,1,A,1,FDA approval May 2017,EMA (CHMP) July 2017. EC decision September  2017
+S_278,Solid,pembrolizumab,NCT02256436,KEYNOTE-045,0,Regular Approval Benchmark,0,0,4,1,FDA approval May 2017,EMA (CHMP) July 2017. EC decision September  2017
 S_253,Solid,tepotinib,NCT02864992,VISION,1,Converted (Surrogate-Only),1,0,3,0,FDA accelerated approval February 2021. FDA approval February 2024,EMA (CHMP) December 2021. EC decision February 2022
 S_248,Solid,avelumab,NCT02155647,JAVELIN Merkel 200 (Part A - pretreated patients),1,Converted (Surrogate-Only),1,0,4,1,FDA approval March 2017,EMA (CHMP) July 2017. EC decision September 2017
 S_239,Solid,pembrolizumab,NCT02819518,KEYNOTE-355,1,Converted (Surrogate-Only),0,0,4,1,FDA accelerated approval November 2020 regular approval July 2021,EMA (CHMP) September 2021. EC decision October 2021
 S_220,Solid,avelumab,NCT02603432,JAVELIN Bladder 100,1,Converted (OS-Verified),0,0,4,1,FDA approval July 2020,EMA (CHMP) December 2020. EC decision February 2021
-S_198,Solid,pembrolizumab,NCT02252042,KEYNOTE-040,1,Converted (OS-Verified),0,0,3,0,FDA approval August 2016,EMA (CHMP) October 2019. EC decision December 2019
-S_197,Solid,pembrolizumab,NCT02358031,KEYNOTE-048,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2019,EMA (CHMP) October 2019. EC decision December 2019
-S_196,Solid,pembrolizumab,NCT02358031,KEYNOTE-048,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2019,EMA (CHMP) October 2019. EC decision December 2019
-S_195,Solid,pembrolizumab,NCT02358031,KEYNOTE-048,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2019,EMA (CHMP) October 2019. EC decision December 2019
+S_198,Solid,pembrolizumab,NCT02252042,KEYNOTE-040,0,Regular Approval Benchmark,0,0,3,0,FDA approval August 2016,EMA (CHMP) October 2019. EC decision December 2019
+S_195,Solid,pembrolizumab,NCT02358031,KEYNOTE-048,1,Converted (OS-Verified),0,0,4,1,FDA approval June 2019,EMA (CHMP) October 2019. EC decision December 2019
 S_188,Solid,cetuximab,NCT00122460,EXTREME,0,Regular Approval Benchmark,0,0,3,0,FDA approval November 2011,EMA (CHMP) October 2008. EC decision November 2008
 S_173,Solid,pembrolizumab,NCT02362594,KEYNOTE-054,0,Regular Approval Benchmark,0,1,A,1,FDA approval February 2019,"EMA (CHMP) positive recommendations on extensions of therapeutic indications, May 2022. EC decision July 2022 previous approval EMA (CHMP) October 2018. EC decision December 2018"
-S_154,Solid,pembrolizumab,NCT02775435,KEYNOTE-407,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2018,EMA (CHMP) January 2019. EC decision April 2019
+S_154,Solid,pembrolizumab,NCT02775435,KEYNOTE-407,0,Regular Approval Benchmark,0,0,4,1,FDA approval October 2018,EMA (CHMP) January 2019. EC decision April 2019
 S_147,Solid,avelumab,NCT02684006,JAVELIN Renal 101,0,Regular Approval Benchmark,0,0,3,0,FDA approval May 2019,EMA (CHMP) September 2019. EC decision November 2019
 S_146,Solid,pembrolizumab,NCT02853331,KEYNOTE-426,0,Regular Approval Benchmark,0,0,4,1,FDA approval December 2014,EMA (CHMP) July 2019. EC decision September 2019
-S_132,Solid,pembrolizumab,NCT02578680,KEYNOTE89,0,Regular Approval Benchmark,0,1,A,1,FDA regular approval August 2018,EMA (CHMP) October 2018. EC decision December 2018
+S_132,Solid,pembrolizumab,NCT02578680,KEYNOTE89,1,Converted (OS-Verified),0,0,4,1,FDA regular approval August 2018,EMA (CHMP) October 2018. EC decision December 2018
 S_92,Solid,pembrolizumab,NCT01704287,KEYNOTE-002,0,Regular Approval Benchmark,0,0,2,0,FDA approval 2014,
-S_91,Solid,pembrolizumab,NCT01704287,KEYNOTE-002,1,Converted (OS-Verified),0,0,2,0,FDA approval 2014,
-S_53,Solid,pembrolizumab,NCT01905657,KEYNOTE-010,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2016,EMA (CHMP) June 2016. EC decision August 2016
-S_51,Solid,pembrolizumab,NCT01905657,KEYNOTE-010,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2016,EMA (CHMP) June 2016. EC decision August 2016
+S_91,Solid,pembrolizumab,NCT01704287,KEYNOTE-002,0,Regular Approval Benchmark,0,0,2,0,FDA approval 2014,
+S_51,Solid,pembrolizumab,NCT01905657,KEYNOTE-010,1,Converted (OS-Verified),0,0,5,1,FDA approval October 2016,EMA (CHMP) June 2016. EC decision August 2016
 S_18,Solid,cetuximab,NCT00079066,CO.17,1,Converted (OS-Verified),0,0,4,1,FDA approval February 2004,EMA (CHMP) May 2008
 S_521,Solid,pembrolizumab,NCT03765918,KEYNOTE-689,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2025,EMA (CHMP) September 2025. EC decision October 2025
 S_555,Solid,belzutifan,NCT04924075,LITESPARK-015,0,Regular Approval Benchmark,1,0,3,0,FDA approval May 2025,
@@ -365,14 +371,14 @@ S_63,Solid,crizotinib,NCT00932893,PROFILE 1007,1,Converted (Surrogate-Only),0,0,
 S_7,Solid,palbociclib,NCT01740427,PALOMA-2,1,Converted (Surrogate-Only),0,0,2,0,FDA approval February 2015,EMA (CHMP) September 2016. EC decision November 2016
 S_6,Solid,palbociclib,NCT01942135,PALOMA-3,0,Regular Approval Benchmark,0,0,4,1,FDA approval February 2016,EMA (CHMP) September 2016. EC decision November 2016
 S_244,Solid,trabectedin,NCT01343277,ET743-SAR-3007,0,Regular Approval Benchmark,0,0,2,0,FDA approval October 2015,EMA (CHMP) October 2007. EC decision December 2007
-S_221,Solid,lurbinectedin,NCT02454972,PM1183-B-0054,0,Regular Approval Benchmark,1,0,2,0,FDA approval June 2020,EMA (CHMP) April 2019
+S_221,Solid,lurbinectedin,NCT02454972,PM1183-B-0054,1,Withdrawn,1,0,2,0,FDA approval June 2020,EMA (CHMP) April 2019
 S_540,Solid,rucaparib,NCT02975934,TRITON3,1,Converted (Surrogate-Only),0,0,3,0,FDA approval December 2025,
 S_219,Solid,encorafenib,NCT02928224,BEACON CRC,0,Regular Approval Benchmark,0,0,4,1,FDA approval April 2020,"EMA (CHMP) April 2020. EC decision June 2020. EMA (CHMP) positive recommendations on extensions of therapeutic indications, May 2026. EC decision July 2026"
-S_168,Solid,binimetinib,NCT01909453,COLUMBUS,0,Regular Approval Benchmark,0,1,A,1,FDA approval June 2018,EMA (CHMP) July 2018. EC decision September 2018
+S_168,Solid,binimetinib,NCT01909453,COLUMBUS,0,Regular Approval Benchmark,0,0,5,1,FDA approval June 2018,EMA (CHMP) July 2018. EC decision September 2018
 S_225,Solid,neratinib,NCT01808573,NALA,0,Regular Approval Benchmark,0,0,1,0,FDA approval February 2020,
 S_134,Solid,neratinib,NCT00878709,ExteNET,0,Regular Approval Benchmark,0,1,C,0,FDA approval July 2017,EMA (CHMP) June 2018. EC decision August 2018
 S_281,Solid,cemiplimab,NCT03132636,Study 1620,1,Converted (Surrogate-Only),1,0,3,0,FDA approval February 2021,EMA (CHMP) May 2021. EC decision July 2021
-S_254,Solid,cemiplimab,NCT03088540,EMPOWER-Lung 1,0,Regular Approval Benchmark,0,1,A,1,FDA approval February 2021,EMA (CHMP) February 2023. EC decision May 2023
+S_254,Solid,cemiplimab,NCT03088540,EMPOWER-Lung 1,0,Regular Approval Benchmark,0,0,4,1,FDA approval February 2021,EMA (CHMP) February 2023. EC decision May 2023
 S_397,Solid,cemiplimab,NCT03409614,EMPOWER-Lung 3,0,Regular Approval Benchmark,0,0,4,1,FDA approval November 2022,EMA (CHMP) February 2023. EC decision May 2023
 S_360,Solid,cemiplimab,"NCT02383212, NCT02760498",EMPOWER-CSCC-1,0,Regular Approval Benchmark,1,0,4,1,FDA approval September 2018,EMA (CHMP) April 2019. EC decision June 2019
 S_533,Solid,cemiplimab,NCT03969004,C-POST,0,Regular Approval Benchmark,0,1,A,1,FDA approval October 2025,EMA (CHMP) October 2025. EC decision December 2025
@@ -393,7 +399,7 @@ S_126,Solid,atezolizumab,NCT02008227,OAK,0,Regular Approval Benchmark,0,0,5,1,FD
 S_125,Solid,alectinib,NCT02604342,ALUR,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2015,EMA (CHMP) December 2016. EC decision February 2017
 S_124,Solid,alectinib,NCT02075840,ALEX,1,Converted (Surrogate-Only),0,0,3,0,FDA approval November 2017,EMA (CHMP) October 2017. EC decision December 2017
 S_110,Solid,bevacizumab,NCT00738530 (BO17705E in CenterWatch),AVOREN,0,Regular Approval Benchmark,0,0,2,0,FDA approval July 2009,EMA (CHMP) September 2012. EC decision November 2012
-S_88,Solid,cobimetinib,NCT01689519,coBRIM,0,Regular Approval Benchmark,0,1,A,1,FDA approval November 2015,EMA (CHMP) September 2015. EC decision November 2015
+S_88,Solid,cobimetinib,NCT01689519,coBRIM,0,Regular Approval Benchmark,0,0,5,1,FDA approval November 2015,EMA (CHMP) September 2015. EC decision November 2015
 S_83,Solid,vemurafenib,NCT01006980,BRIM-3,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2011,EMA (CHMP) December 2011. EC decision February 2012
 S_82,Solid,vemurafenib,NCT01006980,BRIM-3,0,Regular Approval Benchmark,0,0,4,1,FDA approval 2011,EMA (CHMP) December 2011. EC decision February 2012
 S_74,Solid,erlotinib,NCT00556712,SATURN,0,Regular Approval Benchmark,0,0,1,0,FDA approval April 2010,EMA (CHMP) September 2013
@@ -508,7 +514,7 @@ H_110,Hematologic,bortezomib,NCT00461747,PETHEMA/GEM (GEM05MENOS65),0,Regular Ap
 H_141,Hematologic,daratumumab,NCT02252172,MAIA,0,Regular Approval Benchmark,0,0,4,1,FDA approval June 2019,EMA (CHMP) October 2019. EC decision December 2019
 H_111,Hematologic,bortezomib,NCT01134484,GIMEMA-MMY-3006,0,Regular Approval Benchmark,0,0,4,1,FDA approval May 2003,EMA (CHMP) June 2013. EC decision August 2013
 H_136,Hematologic,daratumumab,NCT02541383,CASSIOPEIA,0,Regular Approval Benchmark,0,0,3,0,FDA approval September 2019,EMA (CHMP) December 2019. EC decision February 2020
-H_135,Hematologic,daratumumab,NCT03158688,CANDOR,1,Converted (OS-Verified),0,0,3,0,FDA approval August 2020,"Not EMA approved. November 2020 (carfilzomib indication in the summary of 
+H_135,Hematologic,daratumumab,NCT03158688,CANDOR,0,Regular Approval Benchmark,0,0,3,0,FDA approval August 2020,"Not EMA approved. November 2020 (carfilzomib indication in the summary of 
 product characteristics)"
 H_123,Hematologic,bortezomib,NCT00048230,APEX,1,Converted (OS-Verified),0,0,4,1,FDA approval May 2003,EMA (CHMP) April 2008. EC decision June  2008
 H_105,Hematologic,daratumumab,NCT03652064,CEPHEUS,0,Regular Approval Benchmark,0,0,3,0,FDA approval January 2026,EMA (CHMP) February 2025. EC decision April 2025
@@ -539,8 +545,8 @@ H_31,Hematologic,gemtuzumab ozogamicin,"EudraCT, number 2007-002933-36 | NCT0037
 H_13,Hematologic,linvoseltamab,NCT03761108,LINKER-MM1,1,Ongoing,1,0,3,0,FDA accelerated approval July 2025,EMA (CHMP) February 2025. EC decision April 2025
 H_97,Hematologic,mosunetuzumab,NCT02500407,GO29781,1,Ongoing,1,0,3,0,FDA approval December 2022,EMA (CHMP) May 2022. EC decision June 2022
 H_93,Hematologic,glofitamab,NCT03075696,NP30179,1,Ongoing,1,0,3,0,FDA approval June 2023,EMA (CHMP) May 2023. EC decision July 2023
-H_83,Hematologic,polatuzumab vedotin,NCT03274492,POLARIX,0,Regular Approval Benchmark,0,1,B,1,FDA approval April 2023,
-H_98,Hematologic,polatuzumab vedotin,NCT02257567,GO29365,1,Converted (Surrogate-Only),0,0,4,1,FDA approval June 2019,EMA (CHMP) November 2019. EC decision January 2020
+H_83,Hematologic,polatuzumab vedotin,NCT03274492,POLARIX,1,Converted (Surrogate-Only),0,1,B,1,FDA approval April 2023,
+H_98,Hematologic,polatuzumab vedotin,NCT02257567,GO29365,0,Regular Approval Benchmark,0,0,4,1,FDA approval June 2019,EMA (CHMP) November 2019. EC decision January 2020
 H_67,Hematologic,rituximab,,LNH-98.5,0,Regular Approval Benchmark,0,1,A,1,FDA approval February 2006,EMA (CHMP) October 2001. EC decision December 2001
 H_64,Hematologic,rituximab,NCT00877006,BRIGHT,0,Regular Approval Benchmark,0,0,4,1,FDA approval February 2010,EMA (CHMP) June 2004. EC decision August 2004
 H_108,Hematologic,rituximab,NCT2000769522,CLL10,0,Regular Approval Benchmark,0,0,NEB,0,FDA approval February 2010,EMA (CHMP) January 2009. EC decision March 2009

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 59 (P13) — Stage 1A: 100% Real Sovereign Tri-Continental Regulatory Data Harvester
+FDA Oncology Accelerated Approvals (1992–2026) — Stage 1A: 100% Real Sovereign Tri-Continental Regulatory Data Harvester
 Downloads & archives with cryptographic SHA-256 checksums:
   1. US openFDA Drugs@FDA complete bulk repository (29,516 applications, 2026-12-11)
   2. US FDA CDER Accelerated Approvals official historical ledger (1992-06-19 to 2024-03-19, 310 records)
@@ -70,7 +70,7 @@ def sha256_file(path):
 
 def main():
     print("=" * 78)
-    print("ARTICLE 59 (P13) — STAGE 1A SOVEREIGN TRI-CONTINENTAL DATA HARVEST")
+    print("FDA ONCOLOGY ACCELERATED APPROVALS (1992–2026) — STAGE 1A SOVEREIGN TRI-CONTINENTAL DATA HARVEST")
     print("=" * 78)
 
     # 1. openFDA Drugs@FDA Bulk Zip (already downloaded if present; verify non-empty zip)
@@ -347,7 +347,7 @@ def main():
     (RAW_DIR / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (VER_DIR / "raw_data_sha256.json").write_text(
         json.dumps({
-            "article": "Article 59 (P13)",
+            "article": "FDA Oncology Accelerated Approvals (1992–2026)",
             "generated_utc": datetime.now(timezone.utc).isoformat(),
             "n_files": len(manifest_entries),
             "total_bytes": tot_bytes,

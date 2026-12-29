@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Article 59 (P13) — Final Rebuilt 34-Year FDA Oncology Accelerated Approval Lifecycle,
+FDA Oncology Accelerated Approvals (1992–2026) — Stage-2 Rebuilt 34-Year FDA Oncology Accelerated Approval Lifecycle,
 Pre-vs-Post-FDORA Confirmatory Compliance, Pre-Withdrawal Market Exposure,
 Transcontinental FDA-EMA-PMDA Divergence & ESMO-MCBS Clinical Value Pipeline (Python 3.10)
 
-Final P0 Remediation Guarantees (2026-12-25):
+Stage-2 P0 Remediation Guarantees (2026-12-25):
   1. ZERO future-outcome leakage: removed the +8.0 post-outcome trial-selection bonus;
      primary trial linkage uses FDA PMR / approval-letter verified confirmatory NCTs plus
      strictly outcome-blind, drug-verified, non-WITHDRAWN (>0 enrollment) fallback matching,
@@ -34,8 +34,6 @@ import math
 import os
 import re
 import subprocess
-import sys
-import shutil
 import zipfile
 from datetime import datetime, date
 from pathlib import Path
@@ -152,7 +150,8 @@ def classify_modality(inn, app_num):
 
 
 def classify_malignancy(ind_txt):
-    s = ind_txt.lower()
+    # Strip "anaplastic lymphoma kinase" (ALK) so ALK+ NSCLC is never misclassified as lymphoma
+    s = ind_txt.lower().replace("anaplastic lymphoma kinase", "")
     heme_kw = (
         "leukemia", "leukaemia", "lymphoma", "myeloma", "myelodysplastic", "myelofibrosis",
         "polycythemia", "waldenstrom", "amyloidosis", "hodgkin", "mantle cell", "follicular",
@@ -164,66 +163,103 @@ def classify_malignancy(ind_txt):
 
 def classify_tumor_site(ind_txt):
     s = ind_txt.lower()
-    if any(k in s for k in ("non-small cell lung", "non small cell lung", "nsclc")):
-        return "NSCLC"
-    if any(k in s for k in ("small cell lung", "sclc")):
-        return "SCLC"
-    if any(k in s for k in ("breast cancer", "breast carcinoma", "tnbc")):
-        return "Breast"
-    if any(k in s for k in ("colorectal", "colon", "rectal")):
-        return "Colorectal"
-    if "melanoma" in s:
-        return "Melanoma"
-    if any(k in s for k in ("urothelial", "bladder")):
-        return "Urothelial"
-    if any(k in s for k in ("hepatocellular", "hcc")):
-        return "Hepatocellular"
-    if any(k in s for k in ("cholangiocarcinoma", "biliary tract", "btc")):
-        return "Biliary/CCA"
-    if any(k in s for k in ("gastric", "gastroesophageal", "esophageal")):
-        return "Gastroesophageal"
-    if any(k in s for k in ("ovarian", "fallopian", "peritoneal", "cervical", "endometrial")):
-        return "Gynecologic"
-    if any(k in s for k in ("prostate", "mcrpc")):
-        return "Prostate"
-    if any(k in s for k in ("renal cell", "kidney")):
-        return "Renal"
-    if "thyroid" in s:
-        return "Thyroid"
-    if "pancreatic" in s:
-        return "Pancreatic"
-    if any(k in s for k in ("head and neck", "hnscc", "nasopharyngeal")):
-        return "Head & Neck"
-    if any(k in s for k in ("glioblastoma", "glioma", "astrocytoma", "neuroblastoma", "medulloblastoma")):
-        return "CNS/Neuro"
-    if any(k in s for k in ("sarcoma", "gist", "gastrointestinal stromal")):
-        return "Sarcoma/GIST"
-    if any(k in s for k in ("merkel cell", "cutaneous squamous", "basal cell")):
-        return "Cutaneous Non-Melanoma"
-    if any(k in s for k in ("solid tumor", "solid tumour", "tumor mutational burden", "microsatellite instability", "mismatch repair", "ntrk", "ret fusion")):
+    # Check tissue-agnostic / multi-solid first when indication explicitly targets solid tumors across sites
+    if re.search(r"\bsolid\s+tumou?rs?\b", s) and not re.search(r"\b(?:non[- ]small\s+cell\s+lung|small\s+cell\s+lung|breast|prostate|ovarian|cervical|endometrial|renal\s+cell|hepatocellular|cholangiocarcinoma|biliary\s+tract|gastric|pancreatic|melanoma|glioma|glioblastoma|neuroblastoma|sarcoma)\b", s):
         return "Tissue-Agnostic/Multi-Solid"
-    if any(k in s for k in ("multiple myeloma", "myeloma", "amyloidosis")):
+    if re.search(r"\b(?:non[- ]small\s+cell\s+lung|nsclc)\b", s):
+        return "NSCLC"
+    if re.search(r"\b(?:small\s+cell\s+lung|sclc)\b", s):
+        return "SCLC"
+    if re.search(r"\b(?:breast\s+(?:cancer|carcinoma)|tnbc|mtnbc)\b", s):
+        return "Breast"
+    if re.search(r"\b(?:glioblastoma|glioma|astrocytoma|neuroblastoma|medulloblastoma)\b", s):
+        return "CNS/Neuro"
+    if re.search(r"\b(?:colorectal|colon|rectal|rectum)\b", s):
+        return "Colorectal"
+    if re.search(r"\bmelanoma\b", s):
+        return "Melanoma"
+    if re.search(r"\b(?:urothelial|bladder)\b", s):
+        return "Urothelial"
+    if re.search(r"\b(?:hepatocellular|hcc)\b", s):
+        return "Hepatocellular"
+    if re.search(r"\b(?:cholangiocarcinoma|biliary\s+tract|btc)\b", s):
+        return "Biliary/CCA"
+    if re.search(r"\b(?:gastric|gastroesophageal|esophageal)\b", s):
+        return "Gastroesophageal"
+    if re.search(r"\b(?:ovarian|ovary|fallopian|peritoneal|cervical|endometrial)\b", s):
+        return "Gynecologic"
+    if re.search(r"\b(?:prostate|mcrpc)\b", s):
+        return "Prostate"
+    if re.search(r"\b(?:renal\s+cell|kidney)\b", s):
+        return "Renal"
+    if re.search(r"\bthyroid\b", s):
+        return "Thyroid"
+    if re.search(r"\bpancreatic\b", s):
+        return "Pancreatic"
+    if re.search(r"\b(?:head\s+and\s+neck|hnscc|nasopharyngeal)\b", s):
+        return "Head & Neck"
+    if re.search(r"\b(?:sarcoma|gist|gastrointestinal\s+stromal)\b", s):
+        return "Sarcoma/GIST"
+    if re.search(r"\b(?:merkel\s+cell|cutaneous\s+squamous|basal\s+cell)\b", s):
+        return "Cutaneous Non-Melanoma"
+    if re.search(r"\b(?:solid\s+tumou?rs?|tumor\s+mutational\s+burden|microsatellite\s+instability|mismatch\s+repair|ntrk|ret\s+fusion)\b", s):
+        return "Tissue-Agnostic/Multi-Solid"
+    if re.search(r"\b(?:multiple\s+myeloma|myeloma|amyloidosis)\b", s):
         return "Myeloma/Amyloidosis"
-    if any(k in s for k in ("leukemia", "leukaemia", "cml", "cll", "aml", "all", "myelofibrosis")):
+    if re.search(r"\b(?:leukemia|leukaemia|leuem?ia|myelofibrosis|cml|cll|aml|all)\b", s):
         return "Leukemia/MPN"
-    if any(k in s for k in ("lymphoma", "hodgkin", "dlbcl", "follicular", "mantle cell", "marginal zone", "ptcl", "alcl", "pcnsl")):
+    if re.search(r"\b(?:lymphoma(?:tous)?|hodgkin|dlbcl|follicular|mantle\s+cell|marginal\s+zone|ptcl|alcl|pcnsl)\b", s):
         return "Lymphoma"
     return "Other Solid"
 
 
 def is_biomarker_selected(ind_txt):
-    s = ind_txt.lower()
-    bm_kw = (
-        "mutation", "mutated", "mutant", "fusion", "rearrangement", "translocation",
-        "her2", "erbb2", "egfr", "alk", "ros1", "ret ", "ret-", "met ", "c-met",
-        "kras", "braf", "ntrk", "fgfr", "brca", "pd-l1", "msi-h", "dmmr", "mismatch repair",
-        "microsatellite", "tmb-h", "tumor mutational burden", "philadelphia", "ph+", "bcr-abl",
-        "cd33", "cd20", "cd30", "cd19", "cd38", "cd117", "kit ", "ezh2", "idh1", "idh2",
-        "flt3", "nrg1", "esr1", "frα", "folate receptor", "mage-a4", "h3 k27m", "17p", "del(17p)",
-        "hormone receptor", "estrogen receptor", "receptor positive", "hr-positive",
-        "companion diagnostic", "fda-approved test", "fda-authorized test", "braf v600",
+    """Strict predictive positive biomarker selection classifier (word-boundary anchored;
+    explicitly excludes prior-therapy lines, conditional prior-therapy clauses,
+    infusional/alkylating false substrings, and negative biomarker exclusions)."""
+    s = re.sub(r"\s+", " ", ind_txt.lower()).strip()
+    # 1. Remove "remove the restriction ..." label expansion text (e.g., Opdivo 2016 all-comer melanoma)
+    if "to remove the restriction" in s:
+        return 0
+    # 2. Strip conditional prior-therapy clauses ("if BRAF V600 ... positive, a BRAF inhibitor" & "BRAF/MEK inhibitor if BRAF V600 positive")
+    s = re.sub(r"\bbraf/mek\s+inhibitor\s+if\s+braf\s+v600[^.;,]*", " ", s)
+    s = re.sub(r"\bif\s+braf\s+v600[^.;,]*?(?:positive|mutation)[^.;]*", " ", s)
+    s = re.sub(r"\band\s+if\s+appropriate\s*,?\s*her2/neu\s+targeted\s+therapy", " ", s)
+    # 3. Strip prior-therapy exposure descriptions mentioning drug targets (anti-CD38, anti-CD20, anti-PD-1/PD-L1)
+    s = re.sub(r"\banti[-\s]+cd[-\s]*(?:20|38)\b[^.;,]*", " ", s)
+    s = re.sub(r"\bcd[- ]?38\s+directed\b[^.;,]*", " ", s)
+    s = re.sub(r"(?:previously\s+received|prior|following|after|progression\s+on|refractory\s+to)[^.;]*?(?:pd-?1|pd-?l1|programmed\s+death)[^.;]*?inhibitor\w*", " ", s)
+    s = re.sub(r"\banti[- ]?pd[- ]?\(?l\)?1\b", " ", s)
+    # 4. Strip negative/wild-type exclusion clauses (so only positive predictive selection triggers!)
+    s = re.sub(r"\bphiladelphia\s*(?:\(ph\)\s*)?chromoson?m?e[- ]+negative(?:\s*\(-\))?", " ", s)
+    s = re.sub(r"\bph[- ]+negative\b", " ", s)
+    s = re.sub(r"\b(?:human\s+epidermal\s+growth\s+factor\s+receptor\s+2\s*\(her2\)|her2)[- ]+negative\b", " ", s)
+    s = re.sub(r"\bbraf(?:\s+v600)?\s+wild[- ]+type\b", " ", s)
+    s = re.sub(r"\bras\s+wild[- ]+type\b", " ", s)
+    s = re.sub(r"\bnot\s+microsatellite\s+instability[- ]+high\s*\(msi[- ]?h\)\s*or\s*mismatch\s+repair\s+deficient\s*\(dmmr\)", " ", s)
+    s = re.sub(r"\bhpv[- ]+negative\b", " ", s)
+    # 5. Strip non-biomarker substring confounders ("infusional", "alkylating")
+    s = re.sub(r"\binfusional\b", " ", s)
+    s = re.sub(r"\balkylating\b", " ", s)
+
+    bm_patterns = (
+        r"\bmutations?\b", r"\bmutated\b", r"\bmutant\b", r"\bfusions?\b",
+        r"\brearrangements?\b", r"\btranslocations?\b", r"\bgenetic\s+alterations?\b",
+        r"\bher2\b", r"\berbb2\b", r"\begfr\b", r"\balk\b", r"\bros1\b",
+        r"\bret\b", r"\bc-?met\b", r"\(met\)\s*exon\s*14", r"\bmet\s+exon\s*14",
+        r"\bkras\b", r"\bbraf\b", r"\bntrk\b", r"\bfgfr[1-4]?\b", r"\bbrca[12]?\b",
+        r"\bpd-?l1\b", r"\bmsi[- ]?h\b", r"\bdmmr\b", r"\bmismatch\s+repair\b",
+        r"\bmicrosatellite\s+instability\b", r"\btmb[- ]?h\b", r"\btumor\s+mutational\s+burden\b",
+        r"\bphiladelphia\b", r"\bph\+", r"\bbcr[- ]?abl\b",
+        r"\bcd33\b", r"\bcd20\b", r"\bcd25\b", r"\bcd30\b", r"\bcd19\b", r"\bcd117\b", r"\bkit\b",
+        r"\bezh2\b", r"\bidh[12]\b", r"\bflt3\b", r"\bnrg1\b", r"\besr1\b",
+        r"\bfrα\b", r"\bfolate[- ]?α\b", r"\bfolate\s+receptor\b",
+        r"\bmage[- ]?a4\b", r"\bh3\s+k27m\b", r"\b17p\b", r"\bdel\(17p\)",
+        r"\bhormone\s+receptor\s+positive\b", r"\bestrogen\s+receptor\s*\(?er\)?[- ]*positive\b",
+        r"\bhr[- ]+positive\b", r"\bcompanion\s+diagnostic\b",
+        r"\bfda[- ]*approved\s+test\b", r"\bfda[- ]*authorized\s+test\b",
     )
-    return int(any(k in s for k in bm_kw))
+    return int(any(re.search(pat, s) for pat in bm_patterns))
 
 
 # Explicit Indication-Level Randomized Pivotal AA Registry (fixes P:331 default Single-Arm misclassification!)
@@ -427,7 +463,7 @@ INDICATION_CONVERSION_ADJUDICATION = {
 
 # ==============================================================================
 # FULL-COHORT FDA PMR / APPROVAL-LETTER VERIFIED CONFIRMATORY TRIAL REGISTRY
-# (final — 213/213 Complete Official FDA Approval/Conversion Letter Audit)
+# (v3.2.2 — 213/213 Complete Official FDA Approval/Conversion Letter Audit)
 # Keyed strictly by (app_num, aa_date_iso, sub_disambig) -> (NCT or None, FDA PMR / trial note)
 # Every link verified against official Drugs@FDA approval/conversion letters and live
 # ClinicalTrials.gov REST API v2 metadata (ctgov_v2_pmr_full_audit_20261225.json.gz).
@@ -452,7 +488,7 @@ FDA_PMR_FULL_AUDIT_213 = {
     ("BLA761291", "2022-10-25", ""): ("NCT05083169", "PMR 4334-1 MajesTEC-3"),
     ("NDA214801", "2022-09-30", ""): ("NCT05727176", "PMR 4345-1 FOENIX-CCA4 (16 vs 20 mg)"),
     ("NDA213246", "2022-09-21", ""): ("NCT03157128", "PMR 4342-1 LIBRETTO-001 (RET solid)"),
-    ("BLA761139", "2022-08-11", ""): ("NCT04644237", "PMR 4321-1 DESTINY-Lung02"),
+    ("BLA761139", "2022-08-11", ""): ("NCT05048797", "PMR 4321-2 DESTINY-Lung04 (Ph3 RCT; alongside PMR 4321-1 Ph2 DESTINY-Lung02)"),
     ("NDA202806", "2022-06-22", ""): ("NCT05868629", "PMR 4298-1 CDRB436IIC01 (prospective BRAF V600E solid)"),
     ("NDA208712", "2022-02-28", ""): ("NCT03165734", "PMR 4154-1 PACIFICA"),
     ("NDA215358", "2021-10-29", ""): ("NCT03106779", "PMR 4161-1 ASCEMBL (CABL001A2301)"),
@@ -476,7 +512,7 @@ FDA_PMR_FULL_AUDIT_213 = {
     ("BLA761145", "2021-01-15", ""): ("NCT03201965", "PMR 3951-1 ANDROMEDA"),
     ("NDA214701", "2020-12-01", "MTC"): ("NCT04760288", "PMR 3959-1 AcceleRET-MTC (WITHDRAWN, 0 enr)"),
     ("NDA214701", "2020-12-01", "THYROID"): ("NCT03037385", "PMR 3959-2 ARROW (RET thyroid)"),
-    ("BLA761171", "2020-11-25", ""): ("NCT03363373", "PMR 3950-1 Study 201 (naxitamab)"),
+    ("BLA761171", "2020-11-25", ""): ("NCT03363373", "PMR 3950-1 Study 201 (FDA-specified single-arm multicenter confirmatory trial)"),
     ("BLA125514", "2020-11-13", ""): ("NCT02819518", "PMR 3956-1 KEYNOTE-355 (alt KEYNOTE-522)"),
     ("NDA213721", "2020-09-04", ""): ("NCT03037385", "PMR 3916-1 ARROW (RET NSCLC)"),
     ("BLA761158", "2020-08-05", ""): ("NCT04162210", "PMR DREAMM-3"),
@@ -582,7 +618,7 @@ FDA_PMR_FULL_AUDIT_213 = {
     ("BLA125085", "2009-05-05", ""): ("NCT01290939", "PMR EORTC 26101 (rGBM)"),
     ("NDA021588", "2008-12-19", ""): ("NCT00116935", "PMR 2 SSG XVIII/AIO (also ACOSOG Z9001)"),
     ("NDA022273", "2008-12-18", ""): ("NCT00086580", "PMR Oforta oral fludarabine CLL"),
-    ("NDA021462", "2008-09-26", ""): ("NCT00102804", "PMR 2 H3E-MC-JMEN (also JMDB)"),
+    ("NDA021462", "2008-09-26", ""): ("NCT00087711", "PMR 1 H3E-MC-JMDB (1L nonsquamous NSCLC + cisplatin; also PMR 2 JMEN maintenance)"),
     ("BLA125085", "2008-02-22", ""): ("NCT00333775", "PMR AVADO (MBC)"),
     ("NDA022068", "2007-10-29", ""): ("NCT00109707", "PMR 1 Study 2101 (CAMN107A2101)"),
     ("NDA021588", "2006-09-27", ""): (None, "PMR 1 Study 2108 (pre-CT.gov pediatric CML extension)"),
@@ -848,7 +884,7 @@ def parse_pmda_pdf_rows(pdf_path):
 
 def main():
     print("=" * 78)
-    print("ARTICLE 59 (P13) — FINAL ZERO-LEAKAGE 34-YEAR LIFECYCLE & TRI-AGENCY AUDIT")
+    print("FDA ONCOLOGY ACCELERATED APPROVALS (1992–2026) — STAGE-2 ZERO-LEAKAGE 34-YEAR LIFECYCLE & TRI-AGENCY AUDIT")
     print("=" * 78)
 
     # ------------------------------------------------------------------
@@ -1166,8 +1202,8 @@ def main():
                 non_sc = str(r.get("finalNonCurativeScoreV1") or "").strip()
                 forms = str(r.get("formsV1") or "")
                 tumour = str(r.get("haematologicalMalignancyType") or "") + " " + str(r.get("haematologicalMalignancySubType") or "")
-            is_cur = bool(cur_sc in ("A", "B", "C"))
-            grade = cur_sc if is_cur else non_sc
+            is_cur = bool(cur_sc in ("A", "B", "C") and "Form 2" not in forms)
+            grade = cur_sc if is_cur else (non_sc or cur_sc)
             scb = 1 if (grade in ("A", "B", "4", "5")) else (0 if grade in ("C", "1", "2", "3", "NEB") else None)
             fda_str = str(r.get("fdaApproval") or "")
             ema_str = str(r.get("emaApproval") or "")
@@ -1245,10 +1281,10 @@ def main():
     def cond_tokens(ind_txt, tumor_site):
         s = (ind_txt + " " + tumor_site).lower().replace("non-melanoma", "non_mel_skin")
         toks = set()
-        if "non-small cell lung" in s or "non small cell lung" in s or "nsclc" in s:
-            toks.update(["non-small cell lung", "non small cell lung", "nsclc"])
-        elif "small cell lung" in s or "sclc" in s:
-            toks.update(["small cell lung", "sclc"])
+        if "non-small cell lung" in s or "non small cell lung" in s or "non-small-cell lung" in s or "nsclc" in s:
+            toks.update(["non-small cell lung", "non small cell lung", "non-small-cell lung", "nsclc"])
+        elif "small cell lung" in s or "small-cell lung" in s or "sclc" in s:
+            toks.update(["small cell lung", "small-cell lung", "sclc"])
         mapping = {
             "breast": ["breast"], "colorectal": ["colorectal", "colon", "rectal"],
             "melanoma": ["melanoma"], "urothelial": ["urothelial", "bladder"],
@@ -1259,7 +1295,7 @@ def main():
             "thyroid": ["thyroid"], "pancreatic": ["pancreatic"], "hnscc": ["head and neck", "hnscc"],
             "glioma": ["glioma", "glioblastoma", "astrocytoma", "neuroblastoma"],
             "sarcoma": ["sarcoma", "gist", "stromal"], "merkel": ["merkel"],
-            "myeloma": ["myeloma", "amyloidosis"], "cml": ["chronic myeloid", "cml"],
+            "myeloma": ["myeloma"], "amyloidosis": ["amyloidosis"], "cml": ["chronic myeloid", "cml"],
             "cll": ["chronic lymphocytic", "cll", "small lymphocytic"],
             "aml": ["acute myeloid", "aml"], "all": ["acute lymphoblastic"],
             "dlbcl": ["large b-cell", "dlbcl"], "fl": ["follicular"],
@@ -1340,10 +1376,10 @@ def main():
                 best_tr = tr
         return best_tr
 
-    # Hard P0-2 code-hygiene assertion: verify zero realized/future leakage tokens in algorithmic matcher!
+    # Hard code-hygiene assertion: verify zero realized/future leakage tokens in algorithmic matcher!
     _matcher_src = inspect.getsource(outcome_blind_match_trial)
     for _forbidden in ("enrollment", "primary_completion", "has_results", "status_2026", "event_date", "overallStatus", '"status"'):
-        assert _forbidden not in _matcher_src, f"P0-2 leakage violation: forbidden token '{_forbidden}' in outcome_blind_match_trial!"
+        assert _forbidden not in _matcher_src, f"leakage violation: forbidden token '{_forbidden}' in outcome_blind_match_trial!"
 
     # ------------------------------------------------------------------
     # 4. Enrich Every Unique AA Indication (N = 213)
@@ -1431,7 +1467,7 @@ def main():
             underway_at_aa = None
             start_minus_aa_mo = None
 
-        # Strict P0-3 Right-Censored Confirmatory Primary Completion at STUDY_END (2026-12-14)!
+        # Strict Right-Censored Confirmatory Primary Completion at STUDY_END (2026-12-14)!
         # Require BOTH explicit ct_pcomp_type == "ACTUAL" AND ct_pcomp <= STUDY_END to count as observed!
         # ALL blank/missing/ESTIMATED date types OR dates > STUDY_END are strictly right-censored!
         pcomp_is_observed = 0
@@ -1634,6 +1670,8 @@ def main():
             tumor_detail = "Epithelioid Sarcoma" if "epithelioid" in ind_l else "Follicular Lymphoma (FL)"
         elif brand == "TECENTRIQ" and tumor_site == "Urothelial" and st26 == "Withdrawn":
             tumor_detail = "Urothelial (1L Cis-Ineligible)" if aa_dt.year == 2017 else "Urothelial (2L Platinum-Refractory)"
+        elif brand == "ZYDELIG" and st26 == "Withdrawn":
+            tumor_detail = "FL/SLL"
 
         enriched.append({
             "aa_id": rec_i,
@@ -1704,51 +1742,82 @@ def main():
     assert df_aa["uid"].nunique() == len(df_aa), f"Duplicate UID detected: {len(df_aa) - df_aa['uid'].nunique()}"
 
     # Deterministic, 100% row-order-invariant, zero-outcome-dependence global 1-to-1 ESMO-MCBS matching!
-    # NCT-exclusivity index: if a scorecard's NCT matches any AA indication's ct_nct for the same drug,
-    # never allow it to fall back onto a DIFFERENT AA indication of the same drug!
+    # Strict same-indication & same-regimen guards (final):
+    #   - Never cross-assign AL amyloidosis to multiple myeloma (CANDOR H_135)
+    #   - Never cross-assign 2L FOLFOX4 (#165 Eloxatin) to 1L FOLFOXIRI+bev (TRIBE S_24)
+    #   - Never cross-assign 1L Alimta+cisplatin (#144) to maintenance JMEN (S_65), nor 2L mono (#157) to 1L JMDB (S_66)
+    #   - Enforce strict tumor-type & histology compatibility even on shared basket NCTs (e.g., LIBRETTO-001 NCT03157128)
     aa_inn_ncts = {}
     for _, _r in df_aa.iterrows():
         if _r["ct_nct"]:
             aa_inn_ncts.setdefault(_r["inn"], set()).add(_r["ct_nct"])
+    # Explicit cross-regimen / cross-setting exclusions audited against FDA labels & ESMO scorecards
+    ESMO_FORBIDDEN_PAIRS = {
+        ("NDA021492", "2002-08-09", "", "S_24"),   # 2L FOLFOX4 != 1L TRIBE FOLFOXIRI+bev
+        ("NDA021462", "2008-09-26", "", "S_65"),   # 1L cisplatin+pemetrexed (JMDB) != maintenance JMEN
+        ("NDA021677", "2004-08-19", "", "S_66"),   # 2L monotherapy (JMEI) != 1L JMDB cisplatin+pemetrexed
+        ("NDA021677", "2004-08-19", "", "S_65"),   # 2L monotherapy (JMEI) != maintenance JMEN
+        ("BLA125514", "2017-05-18", "", "S_278"),  # 1L cis-ineligible UC AA (KEYNOTE-052 S_356) != 2L UC regular approval (KEYNOTE-045 S_278)
+    }
     esmo_pairs = []
     esmo_by_id = {es["scorecard_id"]: es for es in esmo_all}
     esmo_dup_aa_nct_ids = set()
     for idx_row, r in df_aa.iterrows():
         inn_r = r["inn"]
         ind_r = r["indication"]
+        ind_low_r = ind_r.lower()
         ts_r = r["tumor_site"]
         aa_dt_r = parse_ymd(r["aa_date"])
         ev_dt_r = parse_ymd(r["event_date"]) if r["event_date"] else None
         st26_r = r["status_2026"]
         ct_nct_r = r["ct_nct"]
         toks_r = cond_tokens(ind_r, ts_r)
-        aa_cur = any(k in ind_r.lower() for k in ("adjuvant", "neoadjuvant", "early breast", "resected"))
+        # Curative setting only when the AA itself is adjuvant/neoadjuvant/early-stage (NOT "within 12 months of prior adjuvant")
+        ind_no_prior_adj = re.sub(r"within\s+12\s+months\s+of\s+(?:neo)?adjuvant[^.,;]*", " ", ind_low_r)
+        ind_no_prior_adj = re.sub(r"relapsed\s+during\s+[^.,;]*adjuvant[^.,;]*", " ", ind_no_prior_adj)
+        aa_cur = any(k in ind_no_prior_adj for k in ("adjuvant", "neoadjuvant", "early breast", "early stage breast", "resected"))
         for es in esmo_all:
             if es["has_fda"] != 1 or es["scb"] is None or es["inn"] != inn_r:
                 continue
-            if es["is_curative"] == 1 and not aa_cur:
+            uid_parts = r["uid"].split("|")
+            if (uid_parts[0], uid_parts[1], uid_parts[2], es["scorecard_id"]) in ESMO_FORBIDDEN_PAIRS:
                 continue
+            es_ncts = set(re.findall(r"NCT\d{8}", str(es["nct"] or "")))
+            nct_hit = 50 if (ct_nct_r and ct_nct_r in es_ncts) else 0
+            # Allow curative ESMO card only if AA is curative OR exact FDA confirmatory NCT match (e.g., CheckMate 274 conversion)
+            if es["is_curative"] == 1 and not aa_cur and nct_hit == 0:
+                continue
+            es_tum_only = es["tumour"].lower()
             es_tum = (es["tumour"] + " " + es["trial_name"] + " " + es["indication"]).lower()
-            if ts_r == "SCLC" and ("non-small" in es_tum or "nsclc" in es_tum) and "small cell lung" not in es["tumour"].lower():
+            # Strict tumor-site / disease guards (applied BEFORE NCT bonus so shared basket NCTs never cross-swap!)
+            if "amyloidosis" in ind_low_r and "amyloidosis" not in es_tum:
                 continue
-            if ts_r == "NSCLC" and ("small cell lung" in es["tumour"].lower() and "non-small" not in es["tumour"].lower()):
+            if ts_r == "SCLC" and ("non-small" in es_tum_only or "nsclc" in es_tum_only or ("small cell" not in es_tum_only and "small-cell" not in es_tum_only and "sclc" not in es_tum_only)):
                 continue
-            # Prevent histology mismatch (e.g., gastric/GEJ adenocarcinoma vs esophageal/OGJ squamous cell carcinoma S_479 KEYNOTE-181)
-            ind_low_r = ind_r.lower()
+            if ts_r == "NSCLC" and ("non-small" not in es_tum_only and "nsclc" not in es_tum_only):
+                continue
+            if ts_r == "Tissue-Agnostic/Multi-Solid" and not any(w in es_tum_only for w in ("tumour agnostic", "tumor agnostic", "solid")) and "roar" not in es["trial_name"].lower():
+                continue
+            if ts_r == "Thyroid":
+                if "medullary" in ind_low_r and "medullary" not in es_tum_only:
+                    continue
+                if "medullary" not in ind_low_r and "medullary" in es_tum_only:
+                    continue
+            # Prevent histology mismatch (e.g., gastric/GEJ adenocarcinoma vs esophageal squamous cell carcinoma)
             es_full_low = (es["tumour"] + " " + es["indication"]).lower()
             if ("adenocarcinoma" in ind_low_r and "squamous" not in ind_low_r) and ("squamous" in es_full_low and "adenocarcinoma" not in es_full_low):
                 continue
             if ("squamous" in ind_low_r and "adenocarcinoma" not in ind_low_r) and ("adenocarcinoma" in es_full_low and "squamous" not in es_full_low):
                 continue
-            nct_hit = 50 if (ct_nct_r and es["nct"] and es["nct"] == ct_nct_r) else 0
             if nct_hit > 0:
                 esmo_dup_aa_nct_ids.add(es["scorecard_id"])
-            elif es["nct"] and es["nct"] in aa_inn_ncts.get(inn_r, set()):
-                # Scorecard's NCT belongs to a DIFFERENT AA indication of this drug — never cross-assign!
-                continue
+            elif es_ncts and (es_ncts & aa_inn_ncts.get(inn_r, set())):
+                # Only skip if this NCT belongs exclusively to a DIFFERENT AA indication (never block multi-indication baskets like LIBRETTO-001!)
+                if not (ct_nct_r and ct_nct_r in es_ncts):
+                    continue
             es_core = (es["tumour"] + " " + es["trial_name"]).lower()
             chit = sum(1 for tk in toks_r if tk in es_core)
-            if ts_r == "Tissue-Agnostic/Multi-Solid" and any(w in es_core for w in ("solid", "tumour", "tumor", "roar", "pantumor", "trident", "libretto")):
+            if ts_r == "Tissue-Agnostic/Multi-Solid" and any(w in es_core for w in ("agnostic", "solid", "tumour", "tumor", "roar", "pantumor", "trident", "libretto")):
                 chit = max(chit, 1)
             if chit == 0 and nct_hit == 0:
                 continue
@@ -1778,6 +1847,8 @@ def main():
     esmo_pairs.sort()
     matched_esmo_ids_to_aa = {}
     used_aa_uids = set()
+    df_aa["esmo_is_single_arm"] = ""
+    df_aa["esmo_forms"] = ""
     for neg_sc, ydist, uid_r, es_id, idx_row in esmo_pairs:
         if es_id in matched_esmo_ids_to_aa or uid_r in used_aa_uids:
             continue
@@ -1788,6 +1859,64 @@ def main():
         df_aa.at[idx_row, "esmo_scorecard_id"] = es_id
         df_aa.at[idx_row, "esmo_grade"] = es_obj["grade"]
         df_aa.at[idx_row, "esmo_scb"] = es_obj["scb"]
+        df_aa.at[idx_row, "esmo_is_single_arm"] = int(es_obj["is_single_arm"])
+        df_aa.at[idx_row, "esmo_forms"] = es_obj["forms"]
+
+    # Add Day-0 lead-time stratum (for dose-response sensitivity) & strict Post-FDORA multi-PMR flag
+    def _lead_stratum(row):
+        if row["ct_link_source"] == "Unlinked_PreCTgov":
+            return ""
+        if row["underway_at_aa"] == "" or int(row["underway_at_aa"]) == 0:
+            return "Post-AA / Nonstarter"
+        sm = float(row["start_minus_aa_months"])
+        lead_yr = -sm / 12.0  # positive = started BEFORE AA
+        if lead_yr > 5.0:
+            return ">5 yr pre-AA"
+        if lead_yr >= 2.0:
+            return "2-5 yr pre-AA"
+        return "0-2 yr pre-AA"
+
+    df_aa["lead_time_stratum"] = df_aa.apply(_lead_stratum, axis=1)
+    # Direct FDA approval-letter audit of ALL required Subpart H/E efficacy PMRs across the 42 Post-FDORA approvals:
+    # 40/42 had ALL required efficacy PMRs underway at Day-0; 2/42 carried an additional post-AA draft-protocol
+    # Subpart H efficacy PMR (Modeyso PMR 4861-2 pediatric DMG draft protocol due 03/2026; Etcamah PMR 5047-1 draft 10/2026).
+    POST_FDORA_SECOND_POSTAA_EFFICACY_PMR_UIDS = {
+        "NDA219876|2025-08-06|",  # Modeyso PMR 4861-2
+        "NDA220359|2026-09-04|",  # Etcamah PMR 5047-1
+    }
+    df_aa["all_efficacy_pmrs_underway_day0"] = df_aa.apply(
+        lambda r: (0 if r["uid"] in POST_FDORA_SECOND_POSTAA_EFFICACY_PMR_UIDS else 1) if int(r["era_code"]) == 2 else "",
+        axis=1,
+    )
+
+    # Extract official FDA conversion letter URLs from Drugs@FDA bulk (or official application portal fallback)
+    def _get_conv_letter_url(row):
+        if row["status_2026"] != "Converted":
+            return ""
+        app = row["app_num"]
+        ev = str(row["event_date"]).replace("-", "")
+        rec_dfa = dfa_map.get(app)
+        if rec_dfa and ev:
+            # Exact date match first
+            for s in rec_dfa.get("submissions", []):
+                if s.get("submission_status_date") == ev:
+                    for d in (s.get("application_docs") or []):
+                        if d.get("type") == "Letter" and d.get("url"):
+                            return d["url"]
+            # Allow +/- 2 day administrative timestamp difference (e.g., Jaypirca 2025-12-02 vs 2025-12-03)
+            ev_d = parse_ymd(row["event_date"])
+            for s in rec_dfa.get("submissions", []):
+                sd = parse_ymd(s.get("submission_status_date"))
+                if sd and ev_d and abs((sd - ev_d).days) <= 2:
+                    for d in (s.get("application_docs") or []):
+                        if d.get("type") == "Letter" and d.get("url"):
+                            return d["url"]
+        if row["center"] == "CBER":
+            return "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products"
+        appl_digits = re.sub(r"\D+", "", app)
+        return f"https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo={appl_digits}"
+
+    df_aa["fda_conversion_letter_url"] = df_aa.apply(_get_conv_letter_url, axis=1)
 
 
     # Hard Self-Integrity Assertions (MUST PASS!)
@@ -1802,8 +1931,8 @@ def main():
     print(f"Trial Linkage Sources: PMR_Verified={n_pmr_anchored}, OutcomeBlind_CTgov={n_algo_fallback}, Unlinked={n_unlinked_ct}")
     assert n_wd_counted_uw == 0, "Integrity fail: WITHDRAWN trial counted as underway!"
     assert n_after_ev == 0, "Integrity fail: linked trial starts after event_date!"
-    assert n_nonactual_obs == 0, "P0-3 Integrity fail: non-ACTUAL completion date counted as observed!"
-    assert n_future_obs == 0, "P0-3 Integrity fail: completion date > STUDY_END counted as observed!"
+    assert n_nonactual_obs == 0, "Integrity fail: non-ACTUAL completion date counted as observed!"
+    assert n_future_obs == 0, "Integrity fail: completion date > STUDY_END counted as observed!"
 
     df_aa.to_csv(RES_DIR / "p13_master_aa_cohort.csv", index=False)
     df_aa[["aa_id", "uid", "brand", "inn", "aa_date", "era", "status_2026", "event_date", "ct_link_source", "ct_nct", "ct_start_date", "underway_at_aa", "ct_primary_completion", "ct_pcomp_type", "pcomp_is_observed", "pmr_audit_note"]].to_csv(
@@ -1853,6 +1982,18 @@ def main():
         lambda r: round((parse_ymd(r["pmda_date"]) - orig_fda_dates[r["inn"]]).days / 30.4375, 4) if r["pmda_date"] else np.nan,
         axis=1,
     )
+    # Sensitivity: signed lags measured from FIRST FDA AA DATE (for 17 drugs whose initial FDA approval was traditional)
+    df_drug_first["is_trad_first_before_aa"] = df_drug_first.apply(
+        lambda r: int(orig_fda_dates[r["inn"]] < parse_ymd(r["aa_date"])), axis=1
+    )
+    df_drug_first["ema_lag_from_first_aa_mo"] = df_drug_first.apply(
+        lambda r: round((parse_ymd(r["ema_auth_date"]) - parse_ymd(r["aa_date"])).days / 30.4375, 4) if r["ema_auth_date"] else np.nan,
+        axis=1,
+    )
+    df_drug_first["pmda_lag_from_first_aa_mo"] = df_drug_first.apply(
+        lambda r: round((parse_ymd(r["pmda_date"]) - parse_ymd(r["aa_date"])).days / 30.4375, 4) if r["pmda_date"] else np.nan,
+        axis=1,
+    )
     df_drug_first.to_csv(RES_DIR / "p13_transcontinental_drugs.csv", index=False)
 
     # ------------------------------------------------------------------
@@ -1898,13 +2039,72 @@ def main():
 
     # ------------------------------------------------------------------
     # 7. Pre-Withdrawal Market Exposure Table (All 36 Withdrawn AAs)
+    #    + Verified December 2026 EMA EPAR Same-Indication Audit
     # ------------------------------------------------------------------
+    # Verified directly against verbatim EMA EPAR therapeutic_indication field (locked Dec 9, 2026 JSON):
+    #   Same-indication active in EU (8/36 indications; 6/29 drugs):
+    #     Imbruvica MCL (NDA205552 2013-11-13), Zydelig FL (NDA205858 2014-07-23),
+    #     Farydak MM (NDA205353 2015-02-23), Tecentriq 1L UC (BLA761034 2017-04-17),
+    #     Tecentriq 2L UC (BLA761034 2016-05-18), Avastin 1L mBC (BLA125085 2008-02-22),
+    #     Pepaxto/Pepaxti MM (NDA214383 2021-02-26), Tecentriq TNBC (BLA761034 2019-03-08)
+    EMA_SAME_INDICATION_ACTIVE_UIDS = {
+        "NDA205552|2013-11-13|",  # Imbruvica R/R MCL (active EU single-agent R/R MCL)
+        "NDA205858|2014-07-23|",  # Zydelig R/R FL (active EU monotherapy FL refractory to 2 lines; SLL not in EU label)
+        "NDA205353|2015-02-23|",  # Farydak R/R MM (+ bortezomib/dex)
+        "BLA761034|2017-04-17|",  # Tecentriq 1L cis-ineligible UC (active EU with PD-L1 >=5% restriction)
+        "BLA761034|2016-05-18|",  # Tecentriq 2L platinum-refractory UC (active EU)
+        "BLA125085|2008-02-22|",  # Avastin 1L mBC (+ paclitaxel)
+        "NDA214383|2021-02-26|",  # Pepaxti R/R MM (+ dex, >=3 prior lines)
+        "BLA761034|2019-03-08|",  # Tecentriq PD-L1+ TNBC (+ nab-paclitaxel)
+    }
     df_wd = df_aa[df_aa["cr_state"] == 3].copy()
     df_wd["wd_year"] = pd.to_datetime(df_wd["event_date"]).dt.year
-    df_wd["wd_era"] = np.where(pd.to_datetime(df_wd["event_date"]) >= pd.Timestamp("2023-01-01"), "Post-FDORA Withdrawal (2023–2026)", "Pre-FDORA Withdrawal (1992–2022)")
+    df_wd["wd_era"] = np.where(pd.to_datetime(df_wd["event_date"]) >= pd.Timestamp("2023-01-01"), "Post-FDORA Withdrawal Period (2023–2026)", "Pre-FDORA Withdrawal Period (1992–2022)")
+    df_wd["ema_indication_status_dec2026"] = df_wd.apply(
+        lambda r: (
+            "Same-indication active in EU" if r["uid"] in EMA_SAME_INDICATION_ACTIVE_UIDS
+            else ("Different indication only in EU" if str(r["ema_status"]).startswith("Authorised")
+                  else "No active EU authorization")
+        ),
+        axis=1,
+    )
     df_wd = df_wd.sort_values("fu_years", ascending=False)
     df_wd.to_csv(RES_DIR / "p13_withdrawn_exposure.csv", index=False)
     tot_exp_yr = float(df_wd["fu_years"].sum())
+    tot_exp_yr_rounded_sum = float(df_wd["fu_years"].round(2).sum())
+    n_wd_ema_same_ind = int((df_wd["ema_indication_status_dec2026"] == "Same-indication active in EU").sum())
+    n_wd_ema_diff_ind = int((df_wd["ema_indication_status_dec2026"] == "Different indication only in EU").sum())
+    n_wd_ema_no_active = int((df_wd["ema_indication_status_dec2026"] == "No active EU authorization").sum())
+    n_wd_ema_same_drugs = int(df_wd.loc[df_wd["ema_indication_status_dec2026"] == "Same-indication active in EU", "inn"].nunique())
+
+    # Export Complete 123-Row Conversion OS Verification Ledger ()
+    df_conv_ledger = df_aa[df_aa["status_2026"] == "Converted"].sort_values(["event_date", "aa_date"]).copy()
+    df_conv_ledger["engine_discordant"] = (
+        df_conv_ledger["os_verified_adjudicated"].astype(int) != df_conv_ledger["os_verified_engine_a"].astype(int)
+    ).astype(int)
+    df_conv_ledger[[
+        "aa_id", "uid", "brand", "inn", "center", "tumor_site", "aa_date", "event_date",
+        "conversion_trial", "conversion_endpoint", "os_verified_adjudicated", "os_verified_engine_a",
+        "engine_discordant", "esmo_scorecard_id", "esmo_grade", "fda_conversion_letter_url",
+    ]].to_csv(RES_DIR / "p13_conversion_os_ledger_123.csv", index=False)
+
+    # Export Complete Ongoing Completed-PMR Backlog Ledger ()
+    ong_all_comp = df_aa[
+        (df_aa["status_2026"] == "Ongoing")
+        & (df_aa["ct_pcomp_type"] == "ACTUAL")
+        & (df_aa["ct_primary_completion"] != "")
+        & (df_aa["ct_primary_completion"] <= STUDY_END.isoformat())
+    ].copy()
+    ong_all_comp["completion_timing"] = np.where(ong_all_comp["ct_primary_completion"] < ong_all_comp["aa_date"], "Pre-AA Actual", "Post-AA Actual")
+    ong_all_comp["months_since_pcomp_to_cutoff"] = ong_all_comp["ct_primary_completion"].apply(
+        lambda d: round((STUDY_END - parse_ymd(d)).days / 30.4375, 1)
+    )
+    ong_all_comp = ong_all_comp.sort_values(["completion_timing", "ct_primary_completion"])
+    ong_all_comp[[
+        "aa_id", "brand", "inn", "center", "tumor_site", "aa_date", "ct_nct", "ct_phase",
+        "ct_randomized", "ct_status", "ct_primary_completion", "completion_timing",
+        "months_since_pcomp_to_cutoff", "pmr_audit_note",
+    ]].to_csv(RES_DIR / "p13_ongoing_completed_backlog.csv", index=False)
 
     # ------------------------------------------------------------------
     # 8. Core Python Statistical Computations (Cross-Verified Against R 4.5.3)
@@ -2108,8 +2308,8 @@ def main():
     r_script = BASE_DIR / "_WORK" / "02_code" / "02b_r_p13_cmprsk.R"
     print("\nExecuting independent R 4.5.3 cross-verification engine (02b_r_p13_cmprsk.R)...", flush=True)
     env = dict(**os.environ)
-    if os.environ.get("R_LIBS_USER"): env["R_LIBS_USER"] = os.environ["R_LIBS_USER"]
-    proc = subprocess.run([(shutil.which("Rscript") or "Rscript"), str(r_script)], env=env, capture_output=True, text=True)
+    env["R_LIBS_USER"] = os.environ.get("R_LIBS_USER", "")
+    proc = subprocess.run([os.environ.get("RSCRIPT_BIN", "Rscript"), str(r_script)], env=env, capture_output=True, text=True)
     print(proc.stdout)
     if proc.returncode != 0:
         print("R STDERR:", proc.stderr)
@@ -2191,19 +2391,47 @@ def main():
 
     esmo_by_grp = {}
     for grp, g in df_esmo.groupby("pathway_group"):
+        k_s = int(g["scb"].sum()); n_s = int(len(g))
+        ci_l, ci_h = cp_ci(k_s, n_s)
         esmo_by_grp[grp] = {
-            "n": int(len(g)),
-            "n_scb": int(g["scb"].sum()),
+            "n": n_s,
+            "n_scb": k_s,
             "scb_pct": round(float(g["scb"].mean() * 100), 1),
+            "ci95_low": ci_l,
+            "ci95_high": ci_h,
             "solid_n": int((g["esmo_domain"] == "Solid").sum()),
             "heme_n": int((g["esmo_domain"] == "Hematologic").sum()),
+            "single_arm_n": int(g["is_single_arm"].sum()),
             "single_arm_pct": round(float(g["is_single_arm"].mean() * 100), 1),
+            "non_single_arm_n": int((g["is_single_arm"] == 0).sum()),
+            "non_single_arm_scb_n": int(g.loc[g["is_single_arm"] == 0, "scb"].sum()),
+            "single_arm_scb_n": int(g.loc[g["is_single_arm"] == 1, "scb"].sum()),
         }
+
+    # Exact Clopper-Pearson 95% CIs for all key study proportions (STROBE 16-17 compliance)
+    pf_all_pmr_k = int(df_aa.loc[df_aa["era_code"] == 2, "all_efficacy_pmrs_underway_day0"].astype(int).sum())
+    pf_all_pmr_n = int((df_aa["era_code"] == 2).sum())
+    exact_proportion_cis = {
+        "os_of_converted": {"k": int((df_aa["cr_state"] == 1).sum()), "n": int((df_aa["status_2026"] == "Converted").sum()), "ci95": list(cp_ci(int((df_aa["cr_state"] == 1).sum()), int((df_aa["status_2026"] == "Converted").sum())))},
+        "surr_of_converted": {"k": int((df_aa["cr_state"] == 2).sum()), "n": int((df_aa["status_2026"] == "Converted").sum()), "ci95": list(cp_ci(int((df_aa["cr_state"] == 2).sum()), int((df_aa["status_2026"] == "Converted").sum())))},
+        "converted_of_all": {"k": int((df_aa["status_2026"] == "Converted").sum()), "n": int(len(df_aa)), "ci95": list(cp_ci(int((df_aa["status_2026"] == "Converted").sum()), int(len(df_aa))))},
+        "withdrawn_of_all": {"k": int((df_aa["cr_state"] == 3).sum()), "n": int(len(df_aa)), "ci95": list(cp_ci(int((df_aa["cr_state"] == 3).sum()), int(len(df_aa))))},
+        "ongoing_of_all": {"k": int((df_aa["cr_state"] == 0).sum()), "n": int(len(df_aa)), "ci95": list(cp_ci(int((df_aa["cr_state"] == 0).sum()), int(len(df_aa))))},
+        "post_fdora_day0_ge1": {"k": tab_uw[0][0], "n": int(len(post_ct)), "ci95": list(cp_ci(tab_uw[0][0], int(len(post_ct))))},
+        "post_fdora_day0_all_efficacy_pmrs": {"k": pf_all_pmr_k, "n": pf_all_pmr_n, "pct": round(pf_all_pmr_k / pf_all_pmr_n * 100, 1), "ci95": list(cp_ci(pf_all_pmr_k, pf_all_pmr_n))},
+        "pre_fdora_day0_200": {"k": tab_uw[1][0], "n": int(len(pre_ct)), "ci95": list(cp_ci(tab_uw[1][0], int(len(pre_ct))))},
+        "pre_fdora_day0_202": {"k": r_res["day0_ascertainable_202"]["pre_fdora_k"], "n": r_res["day0_ascertainable_202"]["pre_fdora_n"], "ci95": list(cp_ci(r_res["day0_ascertainable_202"]["pre_fdora_k"], r_res["day0_ascertainable_202"]["pre_fdora_n"]))},
+        "pcomp_observed_of_175": {"k": int(km_pcomp["events"]), "n": int(km_pcomp["n"]), "ci95": list(cp_ci(int(km_pcomp["events"]), int(km_pcomp["n"])))},
+        "pmda_unapproved_of_114": {"k": n_pmda_loss_win, "n": n_pmda_win, "ci95": list(cp_ci(n_pmda_loss_win, n_pmda_win))},
+        "ema_active_of_137": {"k": n_ema_auth, "n": n_uniq_drugs, "ci95": list(cp_ci(n_ema_auth, n_uniq_drugs))},
+        "wd_ema_same_ind_of_36": {"k": n_wd_ema_same_ind, "n": int(len(df_wd)), "ci95": list(cp_ci(n_wd_ema_same_ind, int(len(df_wd))))},
+        "wd_ema_diff_ind_of_36": {"k": n_wd_ema_diff_ind, "n": int(len(df_wd)), "ci95": list(cp_ci(n_wd_ema_diff_ind, int(len(df_wd))))},
+    }
 
     # Assemble strictly RFC-8259 master_results.json
     master = {
-        "article": "Article 59 (P13)",
-        "pipeline_version": "final_reproducible_release",
+        "article": "FDA Oncology Accelerated Approvals (1992–2026)",
+        "pipeline_version": "v5.1_AnalyticFG_CleanESMO_SameIndEMA",
         "generated_utc": datetime.utcnow().isoformat() + "Z",
         "study_window": "1992-12-01 to 2026-12-14",
         "agency_cutoffs": {
@@ -2249,6 +2477,8 @@ def main():
             "raw_aa_spl_total": int(spl_raw_total),
             "raw_aa_spl_anda_dups": int(spl_anda),
             "raw_aa_spl_unlinked_stale": int(spl_no_app),
+            "raw_aa_spl_originator_records": int(spl_raw_total - spl_anda - spl_no_app),
+            "raw_aa_spl_duplicate_originator_records": int((spl_raw_total - spl_anda - spl_no_app) - len(spl_orig_apps)),
             "unique_originator_nda_bla_spls": int(len(spl_orig_apps)),
             "drugsfda_bulk_apps": int(len(dfa_list)),
             "federal_register_aa_withdrawal_docs": int(len(fr_raw["records"])),
@@ -2346,6 +2576,8 @@ def main():
                 "n_future_estimated_censored": int(n_future_censored),
                 "n_estimated_type_censored": int(n_pcomp_cens_est),
                 "n_blank_or_missing_type_censored": int(n_pcomp_cens_blank),
+                "n_missing_date_censored": int(((df_km_pc["e_pc"] == 0) & (df_km_pc["ct_primary_completion"] == "")).sum()),
+                "n_past_non_actual_censored": int(((df_km_pc["e_pc"] == 0) & (df_km_pc["ct_primary_completion"] != "") & (df_km_pc["ct_primary_completion"] <= STUDY_END.isoformat())).sum()),
                 "observed_only_n": int(len(obs_pc)),
                 "observed_only_median_yr": round(float(obs_pc.median()), 2) if len(obs_pc) else None,
                 "observed_only_iqr_low": round(float(obs_pc.quantile(0.25)), 2) if len(obs_pc) else None,
@@ -2357,6 +2589,14 @@ def main():
         "withdrawal_exposure_burden": {
             "n_withdrawn": int(len(df_wd)),
             "total_unverified_indication_years": round(tot_exp_yr, 2),
+            "total_unverified_indication_years_rounded_row_sum": round(tot_exp_yr_rounded_sum, 2),
+            "ema_same_indication_active_n": n_wd_ema_same_ind,
+            "ema_same_indication_active_pct": round(n_wd_ema_same_ind / len(df_wd) * 100, 1),
+            "ema_same_indication_active_drugs_n": n_wd_ema_same_drugs,
+            "ema_diff_indication_only_n": n_wd_ema_diff_ind,
+            "ema_diff_indication_only_pct": round(n_wd_ema_diff_ind / len(df_wd) * 100, 1),
+            "ema_no_active_auth_n": n_wd_ema_no_active,
+            "ema_no_active_auth_pct": round(n_wd_ema_no_active / len(df_wd) * 100, 1),
             "median_exposure_years": round(float(df_wd["fu_years"].median()), 2),
             "iqr_low_years": round(float(df_wd["fu_years"].quantile(0.25)), 2),
             "iqr_high_years": round(float(df_wd["fu_years"].quantile(0.75)), 2),
@@ -2391,6 +2631,7 @@ def main():
             "ema_not_authorised_n": n_ema_none,
             "pmda_window_start": "2004-04-01",
             "pmda_window_end": PMDA_CUTOFF.isoformat(),
+            "pmda_pre_window_excluded_n": int((df_drug_first["aa_date"] < "2004-04-01").sum()),
             "pmda_post_cutoff_excluded_n": n_post_pmda_cutoff,
             "pmda_window_denom": int(n_pmda_win),
             "pmda_window_approved_n": int(n_pmda_auth_win),
@@ -2399,6 +2640,10 @@ def main():
             "pmda_window_unapproved_pct": round(n_pmda_loss_win / n_pmda_win * 100, 1),
         },
         "esmo_mcbs_clinical_value": {
+            "raw_total_scorecards": int(len(esmo_all)),
+            "excluded_non_fda_approved": int(sum(1 for e in esmo_all if e["has_fda"] != 1)),
+            "excluded_ungraded_among_fda": int(sum(1 for e in esmo_all if e["has_fda"] == 1 and e["scb"] is None)),
+            "fda_approved_graded_total": int(sum(1 for e in esmo_all if e["has_fda"] == 1 and e["scb"] is not None)),
             "total_fda_scorable_included": int(len(df_esmo)),
             "excluded_unmatched_or_superseded_aa_scorecards": int(n_esmo_excluded_unmatched_aa),
             "by_pathway_group": esmo_by_grp,
@@ -2409,6 +2654,7 @@ def main():
             "regular_scb_n": int(df_esmo[df_esmo["is_aa"] == 0]["scb"].sum()),
             "regular_scb_pct": round(float(df_esmo[df_esmo["is_aa"] == 0]["scb"].mean() * 100), 1),
         },
+        "exact_proportion_cis": exact_proportion_cis,
         "multiverse_20_specs": multiverse_specs,
         "r_4_5_3_cross_verification": r_res,
         "python_r_parity": {
@@ -2424,9 +2670,9 @@ def main():
 
     # Export clean stats_ledger.json at _WORK/stats_ledger.json
     ledger = {
-        "article_id": "A59",
-        "version": "1.0",
-        "generated_at": "2026-12-25",
+        "article_id": "study",
+        "version": "final",
+        "generated_at": "2026-12-29",
         "cohort_flow": master["cohort_flow"],
         "lifecycle_counts": master["lifecycle_counts"],
         "competing_risks_cif_python": master["competing_risks_cif_python"],
@@ -2434,13 +2680,14 @@ def main():
         "withdrawal_exposure_burden": master["withdrawal_exposure_burden"],
         "transcontinental_divergence": master["transcontinental_divergence"],
         "esmo_mcbs_clinical_value": master["esmo_mcbs_clinical_value"],
+        "exact_proportion_cis": master["exact_proportion_cis"],
         "r_4_5_3_cross_verification": r_res,
         "python_r_parity": master["python_r_parity"],
     }
     (BASE_DIR / "_WORK" / "stats_ledger.json").write_text(json.dumps(ledger, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
     py_lock = subprocess.check_output(
-        [sys.executable, "-m", "pip", "freeze"],
+        [os.environ.get("R_LIBS_USER", ""), "-m", "pip", "freeze"],
         text=True,
     )
     (RES_DIR / "python_requirements.lock").write_text(py_lock, encoding="utf-8")
